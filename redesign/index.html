@@ -17,7 +17,7 @@
   --blk:#090a07; --blk2:#10120d; --blk3:#171a12; --line:#262a1d; --line2:#3a3f2c;
   --od:#4b5320; --od2:#5e6a2a; --odd:#2c3213; --olive:#b9c27f; --olive-hi:#d5dcab;
   --g1:#9a9d93; --g2:#c8cbc2; --g3:#ecede6;
-  --brand:'Anton',Impact,sans-serif; --serif:'Playfair Display',Georgia,serif; --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --brand:Phosphate,'Phosphate Solid','Anton',Impact,sans-serif; --serif:'Playfair Display',Georgia,serif; --sans:'Inter',system-ui,-apple-system,sans-serif;
   --ease:cubic-bezier(.22,.8,.24,1); --gut:clamp(20px,4.5vw,56px);
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}
@@ -103,11 +103,11 @@ nav li{position:relative}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .stage{position:relative;justify-self:center;width:min(100%,470px);aspect-ratio:536/694}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.stage .base{filter:brightness(.42) contrast(1.05) drop-shadow(0 40px 50px rgba(0,0,0,.7))}
-.stage .lit{--x:50%;--y:40%;filter:brightness(1.25) contrast(1.12);
-  -webkit-mask-image:radial-gradient(circle 190px at var(--x) var(--y),#000 0,#000 25%,rgba(0,0,0,.35) 60%,transparent 100%);
-  mask-image:radial-gradient(circle 190px at var(--x) var(--y),#000 0,#000 25%,rgba(0,0,0,.35) 60%,transparent 100%)}
-.stage .glint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle 120px at var(--x,50%) var(--y,40%),rgba(214,220,171,.16),transparent 70%)}
+.stage .base{filter:brightness(.38) contrast(1.05) drop-shadow(0 40px 50px rgba(0,0,0,.7))}
+.stage .lit{--p:-40%;filter:brightness(1.3) contrast(1.12);
+  -webkit-mask-image:linear-gradient(115deg,transparent calc(var(--p) - 30%),rgba(0,0,0,.4) calc(var(--p) - 13%),#000 var(--p),rgba(0,0,0,.4) calc(var(--p) + 13%),transparent calc(var(--p) + 30%));
+  mask-image:linear-gradient(115deg,transparent calc(var(--p) - 30%),rgba(0,0,0,.4) calc(var(--p) - 13%),#000 var(--p),rgba(0,0,0,.4) calc(var(--p) + 13%),transparent calc(var(--p) + 30%))}
+.stage .glint{--p:-40%;position:absolute;inset:-10% -30%;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(115deg,transparent calc(var(--p) - 14%),rgba(214,220,171,.07) var(--p),transparent calc(var(--p) + 14%))}
 .scroll-cue{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);width:1px;height:44px;background:linear-gradient(var(--g1),transparent);overflow:hidden}
 .scroll-cue::after{content:"";position:absolute;left:0;top:-30%;width:1px;height:30%;background:#fff;animation:cue 2.2s var(--ease) infinite}
 @keyframes cue{to{top:110%}}
@@ -121,11 +121,14 @@ nav li{position:relative}
 /* Proof strip */
 .strip{border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--blk2),var(--blk))}
 .strip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.strip li{padding:30px 24px;border-left:1px solid var(--line)}
+.strip li{padding:34px 24px;border-left:1px solid var(--line);display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:16px;align-items:start;align-content:start}
+.strip .ico{grid-row:span 2;width:32px;height:32px;color:var(--olive);margin-top:1px;transition:color .4s var(--ease),transform .6s var(--ease)}
+.strip li:hover .ico{color:var(--olive-hi);transform:translateY(-2px)}
 .strip li:first-child{border-left:0;padding-left:0}
-.strip b{display:block;font:500 19px/1.25 var(--serif);color:#fff}
-.strip small{display:block;margin-top:6px;font-size:14px;line-height:1.45;color:var(--g1)}
+.strip b{display:block;grid-column:2;font:500 19px/1.25 var(--serif);color:#fff}
+.strip small{display:block;grid-column:2;margin-top:6px;font-size:14px;line-height:1.45;color:var(--g1)}
 @media(max-width:860px){.strip ul{grid-template-columns:1fr 1fr}.strip li{border-left:0;padding-left:0;border-top:1px solid var(--line)}.strip li:nth-child(-n+2){border-top:0}}
+@media(max-width:600px){.strip ul{grid-template-columns:1fr}.strip li:nth-child(2){border-top:1px solid var(--line)}.strip li{padding-block:22px}}
 
 /* Sections */
 .sec{padding-block:clamp(80px,10vw,136px);border-bottom:1px solid var(--line)}
@@ -291,10 +294,10 @@ footer a:hover{color:var(--g3)}
 <section class="strip" aria-label="Why Paleo Treasures">
   <div class="wrap">
     <ul class="stagger">
-      <li><b>Personally Found</b><small>Every tooth recovered by hand from land to sea</small></li>
-      <li><b>Authenticity Guarantee</b><small>COA and acrylic display stand included with every tooth purchased</small></li>
-      <li><b>Honest Grading</b><small>Repairs and restoration always disclosed</small></li>
-      <li><b>Free Shipping</b><small>On orders over $100</small></li>
+      <li><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5c0-1.9 1.6-3.5 3.5-3.5h15c1.9 0 3.5 1.6 3.5 3.5v3c0 2.5-2 4.5-4.5 4.5h-2.3c-1 0-1.8-.6-2.2-1.5l-.3-.7a1.9 1.9 0 0 0-3.4 0l-.3.7c-.4.9-1.2 1.5-2.2 1.5H9.5C7 20 5 18 5 15.5z"/><path d="M27 12.5h1.5V22a4 4 0 0 1-4 4H21"/></svg><b>Personally Found</b><small>Every tooth recovered by hand from land to sea</small></li>
+      <li><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4l10 3.6v7.6c0 6.2-4.3 10.6-10 12.8-5.7-2.2-10-6.6-10-12.8V7.6z"/><path d="M11.5 16l3.2 3.2 6-6.4"/></svg><b>Authenticity Guarantee</b><small>COA and acrylic display stand included with every tooth purchased</small></li>
+      <li><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5v22M10 27h12M7 9h18"/><circle cx="16" cy="6.5" r="1.5"/><path d="M7 9l-4 9a4 4 0 0 0 8 0zM25 9l-4 9a4 4 0 0 0 8 0z"/></svg><b>Honest Grading</b><small>Repairs and restoration always disclosed</small></li>
+      <li><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4l11 5.5v13L16 28 5 22.5v-13z"/><path d="M5 9.5L16 15l11-5.5M16 15v13M10.5 6.8l11 5.5"/></svg><b>Free Shipping</b><small>On orders over $100</small></li>
     </ul>
   </div>
 </section>
@@ -487,6 +490,11 @@ tabs('evtabs','evlist',Object.keys(EV),['Upcoming drops','Shows and pop-ups','Pa
 document.getElementById('fgrid').insertAdjacentHTML('beforeend',NAV.map(g=>`<div><h4>${g.label}</h4><ul>${g.items.map(([h,t])=>`<li><a href="#${h}">${t}</a></li>`).join('')}</ul></div>`).join(''));
 document.getElementById('yr').textContent=new Date().getFullYear();
 
+// fit the brand name on one line, as large as its column allows (Phosphate is wide)
+{const h=document.getElementById('brand'),col=h.parentElement;let last=0;
+ const fit=f=>{const w=col.clientWidth;if(!f&&w===last)return;last=w;h.style.fontSize='100px';h.style.fontSize=Math.min(120,Math.max(34,100*w/h.offsetWidth*.98))+'px'};
+ new ResizeObserver(()=>fit()).observe(col);document.fonts&&document.fonts.ready.then(()=>fit(1));fit(1)}
+
 // hash routing: sub-items open the right tab and scroll to its section
 const route=()=>{const h=location.hash.slice(1),map={meg:'megalodon',merch:'merch',ev:'events'},pre=h.split('-')[0];
  if(h.includes('-')&&map[pre]&&pickers[h]){pickers[h](h);document.getElementById(map[pre]).scrollIntoView({behavior:calm?'auto':'smooth'})}};
@@ -500,15 +508,11 @@ if(!calm){
  // metallic sheen across the brand name, once
  document.fonts.ready.then(()=>document.getElementById('brand').classList.add('lit'));
 
- // the light across the tooth: sweeps on its own, follows the pointer when it is over the hero
- const hero=document.getElementById('home'),stage=document.getElementById('stage'),lamp=document.getElementById('lamp'),glint=document.getElementById('glint');
- let user=0,heroOn=true,t0=performance.now();
- const setLight=(x,y)=>{lamp.style.setProperty('--x',x);lamp.style.setProperty('--y',y);glint.style.setProperty('--x',x);glint.style.setProperty('--y',y)};
- hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;user=performance.now();const r=stage.getBoundingClientRect();
-  setLight((e.clientX-r.left)+'px',(e.clientY-r.top)+'px')});
- const sweep=t=>{if(!heroOn)return;if(t-user>2500){const s=(t-t0)/1000;
-   setLight((50+28*Math.sin(s*.55))+'%',(45+26*Math.sin(s*.9+1))+'%')}
-  requestAnimationFrame(sweep)};
+ // raking light: a soft band grazes slowly across the tooth, eases to a stop, then drifts back
+ const hero=document.getElementById('home'),lamp=document.getElementById('lamp'),glint=document.getElementById('glint');
+ let heroOn=true;const t0=performance.now(),PASS=13000;
+ const sweep=t=>{if(!heroOn)return;const k=((t-t0)%(PASS*2))/PASS,x=k<1?k:2-k,e=(1-Math.cos(Math.PI*x))/2,p=(-22+144*e).toFixed(2)+'%';
+  lamp.style.setProperty('--p',p);glint.style.setProperty('--p',p);requestAnimationFrame(sweep)};
  new IntersectionObserver(es=>{heroOn=es[0].isIntersecting;if(heroOn)requestAnimationFrame(sweep)}).observe(hero);
 
  // drifting sediment in the hero and the dive-list band
