@@ -3,555 +3,533 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paleo Treasures | Older than humankind. Found by hand.</title>
-<meta name="description" content="A catalogue of fossil Megalodon teeth, each one recovered by hand by Paleo Treasures. Guaranteed authentic, honestly graded.">
+<title>Paleo Treasures</title>
+<meta name="description" content="100% guaranteed authentic fossil Megalodon teeth found by hand. Every piece tells a story, now it's your turn to become a part of that story.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Design system: UI UX Pro Max, Minimalism & Swiss Style, gallery palette.
-   Scroll-triggered storytelling in chapters. Libre Bodoni / Public Sans. */
+/* v3 — live-site copy, refined. UI UX Pro Max: Dark Mode (OLED) + Motion-Driven,
+   Classic Elegant pairing (Playfair Display / Inter). Brand palette kept: OD green, black, grey. */
 :root{
-  --paper:#f4f2ed; --paper-2:#ebe8e1; --white:#fbfaf7;
-  --ink:#09090b; --ink-2:#27272a; --muted:#57534e; --rule:#d6d3cd;
-  --serif:'Libre Bodoni','Bodoni 72',Didot,Georgia,serif;
-  --sans:'Public Sans',system-ui,-apple-system,sans-serif;
-  --gut:clamp(20px,5vw,64px);
+  color-scheme:dark;
+  --blk:#090a07; --blk2:#10120d; --blk3:#171a12; --line:#262a1d; --line2:#3a3f2c;
+  --od:#4b5320; --od2:#5e6a2a; --odd:#2c3213; --olive:#b9c27f; --olive-hi:#d5dcab;
+  --g1:#9a9d93; --g2:#c8cbc2; --g3:#ecede6;
+  --brand:'Anton',Impact,sans-serif; --serif:'Playfair Display',Georgia,serif; --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.22,.8,.24,1); --gut:clamp(20px,4.5vw,56px);
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--blk);color:var(--g3);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 p{margin:0}
-h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.015em}
-:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.wrap{max-width:1360px;margin:0 auto;padding-inline:var(--gut)}
-.label{font:500 11px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.rule{border:0;border-top:1px solid var(--rule);margin:0}
+h1,h2,h3,h4{margin:0;font-weight:500}
+h2{font:500 clamp(38px,5vw,64px)/1.05 var(--serif);letter-spacing:-.01em}
+h3{font:500 24px/1.2 var(--serif)}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:var(--gut)}
+:focus-visible{outline:2px solid var(--olive-hi);outline-offset:3px}
+.kicker{display:inline-flex;align-items:center;gap:12px;font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--olive)}
+.kicker::before{content:"";width:28px;height:1px;background:currentColor}
+.note{font-size:13px;color:var(--g1)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* Text link with underline that draws on hover */
-.link{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:500 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
-  background:linear-gradient(var(--ink),var(--ink)) 0 calc(100% - 10px)/100% 1px no-repeat;transition:background-size .3s ease}
-.link:hover{background-size:0 1px;background-position:100% calc(100% - 10px)}
-.link svg{width:14px;height:14px;transition:transform .3s ease}
-.link:hover svg{transform:translateX(4px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;background:var(--ink);color:var(--white);border:1px solid var(--ink);
-  font:500 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
-.btn:hover{background:transparent;color:var(--ink)}
+/* Buttons */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:2px;
+  font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;
+  background:var(--od);color:#fff;border:1px solid var(--od2);transition:background .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.btn:hover{background:var(--od2)}
+.btn:hover::after{transform:translateX(120%)}
+.btn.ghost{background:transparent;border-color:var(--line2);color:var(--g3)}
+.btn.ghost:hover{border-color:var(--olive);color:var(--olive-hi)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:11px}
 
-/* Progress line */
-.progress{position:fixed;top:0;left:0;height:2px;width:100%;background:#fff;mix-blend-mode:difference;transform-origin:0 50%;transform:scaleX(0);z-index:70}
-
-/* Header */
-header{position:sticky;top:0;z-index:60;background:rgba(244,242,237,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:68px;border-bottom:1px solid var(--rule)}
-.nav{display:flex;gap:28px}
-.nav a{font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;min-height:44px;display:flex;align-items:center;color:var(--ink-2)}
-.nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
-.wordmark{font:400 19px/1 var(--serif);letter-spacing:.32em;text-transform:uppercase;text-decoration:none;white-space:nowrap;padding-left:.32em}
-.bar-r{display:flex;justify-content:flex-end}
-.menu-btn{display:none;min-height:44px;background:none;border:0;font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
-@media(max-width:900px){
-  .bar{grid-template-columns:1fr auto}
-  .bar .nav,.bar-r .link{display:none}
-  .wordmark{order:-1;padding-left:0;font-size:16px;letter-spacing:.24em}
-  .menu-btn{display:block}
-  .bar-r{order:2}
-  .drawer{display:none;border-bottom:1px solid var(--rule)}
-  .drawer.open{display:block}
-  .drawer .nav{flex-direction:column;gap:0;padding:8px 0 20px}
-  .drawer .nav a{min-height:52px;border-bottom:1px solid var(--rule);font-size:13px}
-}
-@media(min-width:901px){.drawer{display:none!important}}
-
-/* Hero */
-.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gut);align-items:end;padding-block:clamp(56px,9vw,128px) clamp(48px,7vw,96px)}
-.hero h1{font-size:clamp(56px,9.4vw,148px);line-height:.92;letter-spacing:-.035em}
-.hero h1 em{font-style:italic}
-.hero-copy{display:grid;gap:28px;max-width:36ch;padding-bottom:12px}
-.hero-copy p{color:var(--ink-2);font-size:17px}
-.plate{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);align-items:end;gap:var(--gut);margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--rule);padding-top:24px}
-.plate figure{margin:0;grid-column:2;background:var(--white);display:grid;place-items:center;aspect-ratio:4/3;padding:clamp(24px,4vw,56px)}
-.plate figure img{height:100%;width:auto;max-height:520px;object-fit:contain}
-.plate dl{margin:0;display:grid;gap:14px;font-size:14px}
-.plate dd{margin:2px 0 0;color:var(--ink)}
-.plate .r{text-align:right}
-@media(max-width:900px){
-  .hero{grid-template-columns:1fr;align-items:start}
-  .plate{grid-template-columns:1fr 1fr}
-  .plate figure{grid-column:1/-1;order:-1}
-  .plate .r{text-align:left}
+/* Header + drop-downs */
+header{position:sticky;top:0;z-index:60;background:rgba(9,10,7,.82);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;min-height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo img{width:30px;height:39px;filter:drop-shadow(0 0 8px rgba(94,106,42,.45))}
+.wordmark{font:400 24px/1 var(--brand);letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(180deg,#f2f3ee 0%,#c8cbc2 45%,#80847a 70%,#b9bcb2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+nav>ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+nav li{position:relative}
+.top{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:none;border:0;color:var(--g2);font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:color .2s}
+.top:hover,.top[aria-expanded=true]{color:#fff}
+.top i{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--ease)}
+.top[aria-expanded=true] i{transform:translateY(1px) rotate(225deg)}
+.menu{position:absolute;top:calc(100% + 14px);left:-8px;min-width:290px;background:rgba(16,18,13,.97);border:1px solid var(--line);border-top:1px solid var(--od2);padding:10px;list-style:none;margin:0;box-shadow:0 30px 60px rgba(0,0,0,.6);
+  opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s var(--ease),transform .35s var(--ease),visibility .25s}
+.menu.open{opacity:1;visibility:visible;transform:none}
+.menu li{opacity:0;transform:translateY(-4px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.menu.open li{opacity:1;transform:none}
+.menu.open li:nth-child(2){transition-delay:.04s}.menu.open li:nth-child(3){transition-delay:.08s}.menu.open li:nth-child(4){transition-delay:.12s}
+.menu a{display:block;padding:12px 14px;text-decoration:none;border-left:1px solid transparent;transition:background .2s,border-color .2s}
+.menu a:hover,.menu a:focus-visible{background:var(--blk3);border-left-color:var(--olive)}
+.menu b{display:block;font:500 17px var(--serif)}
+.menu small{display:block;color:var(--g1);font-size:13px;line-height:1.4;margin-top:2px}
+.burger{display:none;width:48px;height:48px;background:none;border:1px solid var(--line2);border-radius:2px;color:var(--g3);cursor:pointer}
+.burger span{display:block;width:20px;height:1.5px;background:currentColor;margin:5px auto;transition:transform .3s var(--ease),opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+@media(max-width:960px){
+  .burger{display:block}.hdr-cta{display:none}
+  nav{position:absolute;left:0;right:0;top:100%;background:var(--blk2);border-bottom:1px solid var(--line);display:none;max-height:calc(100vh - 76px);overflow:auto}
+  nav.show{display:block}
+  nav>ul{flex-direction:column;padding:8px var(--gut) 20px}
+  .top{width:100%;justify-content:space-between;min-height:56px;font-size:13px;border-bottom:1px solid var(--line)}
+  .menu{position:static;box-shadow:none;border:0;border-left:1px solid var(--od2);margin:4px 0 12px 8px;display:none;opacity:1;visibility:visible;transform:none;background:none}
+  .menu.open{display:block}
+  .wordmark{font-size:20px}
 }
 
-/* Chapters */
-.chapter{padding-block:clamp(80px,12vw,176px);border-top:1px solid var(--rule)}
-.ch-head{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--gut);margin-bottom:clamp(48px,6vw,88px)}
-.ch-num{font:italic 400 15px var(--serif);color:var(--muted)}
-.ch-num b{display:block;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;font-style:normal;color:var(--ink);margin-top:6px}
-.ch-head h2{font-size:clamp(40px,5.6vw,84px);line-height:1;max-width:16ch}
-.ch-head p{margin-top:28px;color:var(--ink-2);font-size:18px;max-width:52ch}
-@media(max-width:760px){.ch-head{grid-template-columns:1fr;gap:20px}}
-
-/* Chapter I: the age */
-.age{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--gut)}
-.figure-num{font:400 clamp(52px,10vw,150px)/.9 var(--serif);letter-spacing:-.05em}
-.figure-num small{font-size:.28em;letter-spacing:0;margin-left:.1em}
-.age-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut);margin-top:56px;padding-top:24px;border-top:1px solid var(--rule)}
-.age-notes p{color:var(--ink-2);font-size:15px}
-.age-notes .label{display:block;margin-bottom:10px;color:var(--ink)}
-@media(max-width:760px){.age{grid-template-columns:1fr}.age-notes{grid-template-columns:1fr;gap:28px}}
-
-/* Chapter II: the method */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
-.steps li{padding:24px 24px 0 0}
-.steps li+li{padding-left:24px;border-left:1px solid var(--rule)}
-.steps .roman{font:italic 400 15px var(--serif);color:var(--muted)}
-.steps h3{font-size:30px;margin:28px 0 10px}
-.steps p{color:var(--ink-2);font-size:15px}
-@media(max-width:900px){.steps{grid-template-columns:1fr 1fr;row-gap:40px}.steps li:nth-child(3){padding-left:0;border-left:0}}
-@media(max-width:520px){.steps{grid-template-columns:1fr}.steps li,.steps li+li{padding:24px 0 0;border-left:0}.steps li+li{border-top:1px solid var(--rule)}}
-
-/* ===== Immersive dive ===== */
-.descent{height:110vh;background:linear-gradient(180deg,var(--paper) 0%,#d9d6cb 18%,#8e8b74 42%,#3a3b2e 64%,#151612 84%,#0a0b09 100%);display:flex;flex-direction:column;justify-content:space-between;padding-block:56px}
-.descent .lo{color:#a8a29e}
-.deep,.find{position:relative;background:#0a0b09;color:#f4f2ed;overflow:clip}
-.sediment{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.deep-grid{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gut)}
-.deep-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;gap:24px}
-.deep .ch-num{color:#a8a29e}.deep .ch-num b{color:#f4f2ed}
-.deep h2{font-size:clamp(40px,4.8vw,72px);line-height:1.02}
-.deep-pin p{color:#d6d3d1;max-width:40ch;font-size:17px}
-.step-ind{font:italic 400 40px var(--serif)!important;color:#f4f2ed!important;margin-top:24px}
-.dsteps{list-style:none;margin:0;padding:30vh 0}
-.dsteps li{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.22;transition:opacity .6s ease}
-.dsteps li.on{opacity:1}
-.dsteps .roman{font:italic 400 22px var(--serif);color:#a8a29e}
-.dsteps h3{font-size:clamp(48px,6vw,96px);line-height:1;margin:16px 0 20px}
-.dsteps p{font-size:20px;color:#d6d3d1;max-width:30ch}
-@media(max-width:900px){
-  .deep-grid{grid-template-columns:1fr}
-  .deep-pin{position:relative;height:auto;padding-top:96px}
-  .dsteps{padding:48px 0 96px}.dsteps li{min-height:52vh}
-  .step-ind{display:none}
-}
-.find{min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);display:grid;place-items:center;padding-bottom:140px}
-.find img{width:min(62vw,420px);height:auto;filter:brightness(1.15) contrast(1.1)}
-.lamp{position:absolute;z-index:1;inset:0;background:#0a0b09;--x:50%;--y:45%;--r:220px;
-  -webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),transparent 0,transparent 35%,rgba(0,0,0,.85) 70%,#000 100%);
-  mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),transparent 0,transparent 35%,rgba(0,0,0,.85) 70%,#000 100%)}
-.find-cap{position:absolute;z-index:2;left:0;right:0;bottom:56px;text-align:center;padding-inline:var(--gut);pointer-events:none}
-.find-cap h2{font-size:clamp(32px,4.4vw,64px);line-height:1.05}
-.find-cap h2 em{font-style:italic;color:#d6d3d1}
-.find-cap .label{color:#a8a29e;margin-bottom:16px;min-height:1.3em}
-@media(max-width:600px){.find-cap{bottom:96px}}
-.ascent{height:90vh;background:linear-gradient(180deg,#0a0b09 0%,#2a2b22 30%,#8e8b74 62%,#d9d6cb 84%,var(--paper) 100%);display:flex;align-items:center}
-.ascent .label{color:#f4f2ed;letter-spacing:.4em}
-.deep :focus-visible,.find :focus-visible{outline-color:#f4f2ed}
-
-/* Depth gauge */
-.gauge{position:fixed;left:22px;top:50%;z-index:55;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:14px;
-  color:#fff;mix-blend-mode:difference;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:0;transition:opacity .5s;pointer-events:none}
-.gauge.show{opacity:1}
-.gauge .track{width:1px;height:160px;background:rgba(255,255,255,.35);position:relative}
-.gauge .fill{position:absolute;left:-2px;width:5px;height:5px;border-radius:50%;background:#fff;top:0}
-.gauge .v{writing-mode:vertical-rl;transform:rotate(180deg);font-variant-numeric:tabular-nums}
-@media(max-width:900px){.gauge{display:none}}
-
-/* Hero depth + tilt */
-#heroFig{perspective:900px;will-change:transform}
-#heroImg{transition:transform .4s cubic-bezier(.2,.7,.2,1);will-change:transform}
-
-@media(prefers-reduced-motion:reduce){
-  .lamp{display:none}
-  .dsteps li{opacity:1}
-  .sediment{display:none}
-  #lampHint{display:none}
+/* Hero: the stage, the light, the tooth */
+.hero{position:relative;overflow:clip;border-bottom:1px solid var(--line);background:radial-gradient(120% 80% at 75% 40%,#141710 0%,var(--blk) 60%)}
+.hero .sediment{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.hero .wrap{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:var(--gut);align-items:center;min-height:min(calc(100svh - 76px),860px);padding-block:64px}
+.brand{display:inline-block;font:400 clamp(44px,6.1vw,96px)/.95 var(--brand);letter-spacing:.015em;text-transform:uppercase;white-space:nowrap;padding-bottom:.06em;
+  background:linear-gradient(100deg,#9da093 0%,#e9ebe4 30%,#ffffff 40%,#c8cbc2 52%,#7c8076 75%,#b9bcb2 100%);background-size:250% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #0c0d0a) drop-shadow(0 8px 0 #2c3213) drop-shadow(0 18px 30px rgba(0,0,0,.7))}
+.brand.lit{animation:sheen 3.2s var(--ease) .3s both}
+@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
+.slogan{display:flex;align-items:center;gap:16px;margin:26px 0 22px;font:italic 500 clamp(20px,2.1vw,28px)/1.2 var(--serif);color:var(--g2)}
+.slogan::before,.slogan::after{content:"";flex:1 1 24px;height:1px;background:linear-gradient(90deg,transparent,var(--od2))}
+.slogan::after{background:linear-gradient(90deg,var(--od2),transparent)}
+.slogan span{flex:none}
+.lede{max-width:46ch;color:var(--g2);font-size:17px;margin-bottom:34px}
+.lede a{text-decoration-color:rgba(185,194,127,.55);text-underline-offset:4px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stage{position:relative;justify-self:center;width:min(100%,470px);aspect-ratio:536/694}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.stage .base{filter:brightness(.42) contrast(1.05) drop-shadow(0 40px 50px rgba(0,0,0,.7))}
+.stage .lit{--x:50%;--y:40%;filter:brightness(1.25) contrast(1.12);
+  -webkit-mask-image:radial-gradient(circle 190px at var(--x) var(--y),#000 0,#000 25%,rgba(0,0,0,.35) 60%,transparent 100%);
+  mask-image:radial-gradient(circle 190px at var(--x) var(--y),#000 0,#000 25%,rgba(0,0,0,.35) 60%,transparent 100%)}
+.stage .glint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle 120px at var(--x,50%) var(--y,40%),rgba(214,220,171,.16),transparent 70%)}
+.scroll-cue{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);width:1px;height:44px;background:linear-gradient(var(--g1),transparent);overflow:hidden}
+.scroll-cue::after{content:"";position:absolute;left:0;top:-30%;width:1px;height:30%;background:#fff;animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{to{top:110%}}
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:40px 72px}
+  .stage{order:-1;width:min(74%,320px)}
+  .brand{font-size:clamp(40px,12.5vw,64px)}
+  .scroll-cue{display:none}
 }
 
-/* Chapter III: catalogue */
-.filters{display:flex;flex-wrap:wrap;gap:4px 28px;margin-bottom:40px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
-.filters button{min-height:44px;background:none;border:0;padding:0;font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);cursor:pointer;text-underline-offset:8px}
-.filters button[aria-pressed=true]{color:var(--ink);text-decoration:underline}
-.filters button:hover{color:var(--ink)}
-.filters .count{margin-left:auto;align-self:center}
-.cat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px var(--gut)}
-@media(max-width:960px){.cat{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.cat{grid-template-columns:1fr}}
-.obj{display:flex;flex-direction:column}
-.obj[hidden]{display:none}
-.obj .ph{background:var(--white);aspect-ratio:4/5;display:grid;place-items:center;padding:14%;overflow:hidden}
-.obj .ph img{max-height:100%;width:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.obj:hover .ph img{transform:scale(1.035)}
-.obj .meta{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
-.obj h3{font-size:26px;line-height:1.15;margin:8px 0 6px}
-.obj .spec{color:var(--muted);font-size:14px}
-.obj .foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--rule)}
-.obj .price{font:400 22px var(--serif)}
-.cat-note{margin-top:48px;font-size:13px;color:var(--muted)}
-.cat-note a{color:var(--ink)}
+/* Proof strip */
+.strip{border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--blk2),var(--blk))}
+.strip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.strip li{padding:30px 24px;border-left:1px solid var(--line)}
+.strip li:first-child{border-left:0;padding-left:0}
+.strip b{display:block;font:500 19px/1.25 var(--serif);color:#fff}
+.strip small{display:block;margin-top:6px;font-size:14px;line-height:1.45;color:var(--g1)}
+@media(max-width:860px){.strip ul{grid-template-columns:1fr 1fr}.strip li{border-left:0;padding-left:0;border-top:1px solid var(--line)}.strip li:nth-child(-n+2){border-top:0}}
 
-/* Chapter IV: guarantee */
-.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink)}
-.terms div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--rule)}
-.terms div:nth-child(odd){padding-right:var(--gut)}
-.terms div:nth-child(even){padding-left:var(--gut);border-left:1px solid var(--rule)}
-.terms h3{font-size:24px}
-.terms p{color:var(--ink-2);font-size:15px}
-@media(max-width:860px){.terms{grid-template-columns:1fr}.terms div:nth-child(n){padding-inline:0;border-left:0}}
-@media(max-width:520px){.terms div{grid-template-columns:1fr;gap:8px}}
+/* Sections */
+.sec{padding-block:clamp(80px,10vw,136px);border-bottom:1px solid var(--line)}
+.sec.alt{background:var(--blk2)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gut);align-items:end;margin-bottom:44px}
+.head h2{margin-top:0}
+.head p{color:var(--g2);max-width:56ch}
+.head p a{color:var(--olive-hi);text-underline-offset:4px}
+@media(max-width:860px){.head{grid-template-columns:1fr;gap:20px}}
 
-/* Also: merch + events as plain indexes */
-.index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gut)}
-.index h3{font-size:30px;margin-bottom:20px}
-.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
-.rows b{font-weight:500}
-.rows span{color:var(--muted);font-size:14px;display:block}
-.rows .v{font:400 18px var(--serif);text-align:right;white-space:nowrap}
-.rows .d{font:400 22px var(--serif);min-width:4.5ch}
-.rows.ev li{grid-template-columns:auto minmax(0,1fr) auto}
-@media(max-width:860px){.index{grid-template-columns:1fr;gap:72px}}
+/* Tabs with sliding indicator */
+.tabs{position:relative;display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:36px}
+.tab{min-height:52px;padding:0 20px;background:none;border:0;color:var(--g1);font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:color .25s}
+.tab:hover{color:var(--g3)}
+.tab[aria-selected=true]{color:#fff}
+.ink{position:absolute;bottom:-1px;left:0;height:2px;background:var(--olive);transition:transform .45s var(--ease),width .45s var(--ease)}
+@media(max-width:520px){.tab{padding:0 12px;font-size:11px}}
 
-/* Climax CTA */
-.closing{background:var(--ink);color:var(--white);padding-block:clamp(96px,14vw,200px);text-align:center}
-.closing .label{color:#a8a29e}
-.closing h2{font-size:clamp(44px,7vw,112px);line-height:.98;margin:28px auto 24px;max-width:14ch}
-.closing h2 em{font-style:italic}
-.closing p{color:#d6d3d1;max-width:46ch;margin:0 auto}
-.signup{display:flex;max-width:520px;margin:48px auto 0;border-bottom:1px solid #78716c;text-align:left}
-.signup:focus-within{border-color:var(--white)}
-.signup input{flex:1;min-width:0;min-height:56px;background:none;border:0;color:var(--white);font:16px var(--sans);padding:0}
-.signup input::placeholder{color:#a8a29e}
-.signup input:focus{outline:none}
-.signup button{min-height:56px;background:none;border:0;color:var(--white);font:500 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;cursor:pointer;padding-left:16px}
-.signup button:hover{text-decoration:underline;text-underline-offset:6px}
-.closing :focus-visible{outline-color:var(--white)}
-#msg{min-height:1.6em;margin-top:16px;font-size:14px;color:#d6d3d1}
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;background:var(--blk);border:1px solid var(--line);transition:border-color .35s var(--ease),transform .45s var(--ease)}
+.sec.alt .card{background:#0c0e0a}
+.card:hover{border-color:var(--line2);transform:translateY(-4px)}
+.pic{position:relative;aspect-ratio:4/3.4;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,#20240f 0%,#0d0f0a 70%)}
+.pic img{height:76%;width:auto;filter:brightness(1.15) contrast(1.05) drop-shadow(0 18px 22px rgba(0,0,0,.6));transition:transform .7s var(--ease)}
+.card:hover .pic img{transform:scale(1.05) rotate(-1.5deg)}
+.pic::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgba(230,236,196,.22) 50%,transparent 58%);transform:translateX(-70%);pointer-events:none}
+.card:hover .pic::after{animation:beam 1.1s var(--ease) both}
+@keyframes beam{to{transform:translateX(70%)}}
+.pic svg{width:44%;height:auto;color:var(--olive)}
+.tag{position:absolute;top:12px;left:12px;z-index:2;font:600 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--olive-hi);border:1px solid rgba(185,194,127,.45);padding:7px 10px;background:rgba(9,10,7,.7)}
+.body{display:flex;flex-direction:column;gap:6px;padding:22px;flex:1}
+.body h3{font-size:24px}
+.body .d{color:var(--g2);font-size:15px}
+.meta{color:var(--g1);font-size:13px;letter-spacing:.02em}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.price{font:500 24px var(--serif);color:#fff}
+.panel{transition:opacity .35s var(--ease),transform .45s var(--ease)}
+.panel.swap{opacity:0;transform:translateY(8px)}
+.tierinfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut);margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+.tierinfo div{color:var(--g2);font-size:15px}
+.tierinfo b{display:block;font:500 28px/1.1 var(--serif);color:#fff;margin-bottom:10px}
+@media(max-width:860px){.tierinfo{grid-template-columns:1fr;gap:28px}}
+
+/* Events */
+.evs{border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:var(--gut);align-items:center;padding:30px 0;border-bottom:1px solid var(--line);transition:background .3s}
+.ev:hover{background:linear-gradient(90deg,rgba(75,83,32,.12),transparent 70%)}
+.date{font-family:var(--serif);line-height:.95;text-align:center}
+.date b{display:block;font:500 58px var(--serif);color:#fff}
+.date span{font:600 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--olive)}
+.kind{display:block;font:600 10px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--g1);margin-bottom:8px}
+.ev h3{font-size:28px}
+.ev p{color:var(--g2);font-size:15px;margin-top:6px;max-width:62ch}
+@media(max-width:680px){.ev{grid-template-columns:72px minmax(0,1fr);gap:20px}.ev .btn{grid-column:1/-1;justify-self:start}.date b{font-size:42px}.ev h3{font-size:24px}}
+
+/* Story */
+.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,96px);align-items:center}
+.story h2{margin:0 0 22px}
+.story .lead{color:var(--g2);max-width:48ch;margin-bottom:32px;font-size:17px}
+.steps{list-style:none;margin:0;padding:0;position:relative}
+.steps::before{content:"";position:absolute;left:23px;top:24px;bottom:24px;width:1px;background:var(--line2)}
+.steps::after{content:"";position:absolute;left:23px;top:24px;width:1px;height:calc(100% - 48px);background:var(--olive);transform-origin:top;transform:scaleY(var(--p,0));transition:transform 1.6s var(--ease)}
+.steps li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:20px;padding:18px 0}
+.steps li b{position:relative;z-index:1;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--blk2);border:1px solid var(--od2);font:500 18px var(--serif);color:#fff}
+.steps strong{display:block;font:500 22px/1.2 var(--serif);margin-top:2px}
+.steps span{color:var(--g2);font-size:15px}
+@media(max-width:860px){.story .wrap{grid-template-columns:1fr}}
+
+/* Join + eBay */
+.join{position:relative;overflow:clip;background:radial-gradient(90% 120% at 15% 0%,#3a4119 0%,#20250f 45%,#0d0f08 100%)}
+.join .sediment{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.join .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(40px,6vw,80px);align-items:center;padding-block:clamp(80px,10vw,128px)}
+.join h2{margin-bottom:16px}
+.join p{color:#dde2c8}
+form{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.field{flex:1 1 260px}
+input[type=email]{width:100%;min-height:54px;padding:0 16px;background:rgba(9,10,7,.55);border:1px solid rgba(236,237,230,.28);border-radius:2px;color:#fff;font:16px var(--sans);transition:border-color .25s,box-shadow .25s}
+input[type=email]::placeholder{color:#a7ab9b}
+input[type=email]:focus{outline:none;border-color:var(--olive-hi);box-shadow:0 0 0 3px rgba(185,194,127,.25)}
+input[aria-invalid=true]{border-color:#f87171}
+.join .btn{min-height:54px;background:#f0f1ea;color:var(--blk);border-color:#f0f1ea}
+.join .btn:hover{background:#fff}
+#msg{flex-basis:100%;min-height:1.5em;font-size:14px}
 #msg.err{color:#fca5a5}
-.closing .ebay{margin-top:56px;font-size:14px;color:#a8a29e}
-.closing .ebay a{color:var(--white)}
+.ebay{border:1px solid rgba(236,237,230,.22);padding:clamp(24px,3vw,36px);background:rgba(9,10,7,.45);backdrop-filter:blur(6px)}
+.ebay h3{font-size:30px;margin-bottom:12px}
+.ebay p{margin-bottom:24px}
+.ebay .btn{background:var(--blk);color:#fff;border-color:var(--blk)}
+.ebay .btn:hover{background:#000}
+@media(max-width:860px){.join .wrap{grid-template-columns:1fr}}
 
 /* Footer */
-footer{padding-block:56px 32px;font-size:13px;color:var(--muted)}
-.f{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
-.f .wordmark{display:inline-block;color:var(--ink);margin-bottom:12px;padding-left:0}
-.f nav{display:flex;flex-wrap:wrap;gap:4px 24px}
-.f nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.f nav a:hover{color:var(--ink)}
-@media(max-width:700px){.f{grid-template-columns:1fr}}
+footer{background:#060705;padding-block:64px 28px;color:var(--g1);font-size:14px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:var(--gut)}
+.fbrand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.fbrand img{width:34px;height:44px}
+.fbrand .wordmark{font-size:26px}
+footer h4{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--g3);margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+footer ul a{display:inline-flex;min-height:34px;align-items:center;text-decoration:none;transition:color .2s}
+footer a:hover{color:var(--g3)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);font-size:13px}
+.legal a{text-decoration:none;margin-left:20px}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}.legal a{margin:0 20px 0 0}}
 
 /* Reveal */
-.rv{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
+.stagger>*{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.stagger.in>*{opacity:1;transform:none}
+.stagger.in>*:nth-child(2){transition-delay:.08s}.stagger.in>*:nth-child(3){transition-delay:.16s}.stagger.in>*:nth-child(4){transition-delay:.24s}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important}
-  .rv{opacity:1;transform:none}
-  .progress{display:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.stagger>*{opacity:1;transform:none}
+  .stage .glint,.sediment,.scroll-cue{display:none}
+  .stage .lit{-webkit-mask-image:none;mask-image:none}
+  .brand{background-position:50% 0}
+  .steps::after{transform:scaleY(1)}
 }
 
-.compare{position:fixed;right:16px;bottom:16px;z-index:80;background:var(--white);border:1px solid var(--ink);padding:10px 14px;font:500 11px var(--sans);letter-spacing:.12em;text-transform:uppercase}
-.compare a{color:var(--ink)}
+.compare{position:fixed;right:16px;bottom:16px;z-index:80;background:var(--blk2);border:1px solid var(--line2);padding:10px 14px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--g2)}
+.compare a{color:var(--olive-hi)}
 </style>
 </head>
 <body>
-<div class="progress" id="progress" aria-hidden="true"></div>
-<div class="gauge" id="gauge" aria-hidden="true"><span>Depth</span><div class="track"><span class="fill" id="gFill"></span></div><span class="v" id="gVal">0.0 m</span></div>
 
 <header>
-  <div class="wrap">
-    <div class="bar">
-      <nav class="nav" aria-label="Main">
-        <a href="#age">The age</a><a href="#method">The method</a><a href="#catalogue">Catalogue</a>
-      </nav>
-      <a class="wordmark" href="#top">Paleo Treasures</a>
-      <div class="bar-r">
-        <a class="link" href="#list">Join the list</a>
-        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button>
-      </div>
-    </div>
-    <div class="drawer" id="drawer">
-      <nav class="nav" aria-label="Mobile">
-        <a href="#age">The age</a><a href="#method">The method</a><a href="#catalogue">Catalogue</a><a href="#guarantee">Guarantee</a><a href="#list">Join the list</a>
-      </nav>
-    </div>
+  <div class="wrap bar">
+    <a class="logo" href="#home" aria-label="Paleo Treasures home">
+      <img src="assets/logo.png" alt="" width="30" height="39">
+      <span class="wordmark">Paleo Treasures</span>
+    </a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav id="nav" aria-label="Main"><ul id="navlist"></ul></nav>
+    <a class="btn sm hdr-cta" href="#join">Join the dive list</a>
   </div>
 </header>
 
-<main id="top">
-
-<!-- Hook -->
-<section class="wrap" aria-labelledby="h1">
-  <div class="hero">
-    <h1 id="h1">Older than humankind. <em>Found by hand.</em></h1>
-    <div class="hero-copy">
-      <p>A small catalogue of fossil Megalodon teeth. Every one recovered by us, from the riverbed to your hands, and <a href="https://paleotreasures.com/terms#5-authenticity-guarantee">guaranteed authentic</a>.</p>
-      <a class="link" href="#catalogue">View the catalogue
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
-    </div>
-    <div class="plate">
-      <dl>
-        <div><dt class="label">Object</dt><dd>No. 041</dd></div>
-        <div><dt class="label">Species</dt><dd><i>Otodus megalodon</i></dd></div>
-      </dl>
-      <figure id="heroFig">
-        <img id="heroImg" src="assets/hero-tooth.webp" alt="Fossil Megalodon tooth, 5.9 inches, with a dark serrated blade and broad root" width="536" height="694" fetchpriority="high">
-      </figure>
-      <dl class="r">
-        <div><dt class="label">Length</dt><dd>5.9 in</dd></div>
-        <div><dt class="label">Recovered</dt><dd>Dive 41, black water river</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<!-- Chapter I -->
-<section class="chapter" id="age" aria-labelledby="c1">
-  <div class="wrap">
-    <div class="ch-head rv">
-      <div class="ch-num">Chapter I<b>The age</b></div>
-      <div><h2 id="c1">Every tooth predates us.</h2>
-        <p>Megalodon disappeared from the oceans long before the first humans walked. What you hold is a record from a world without us in it.</p></div>
-    </div>
-    <div class="age rv">
-      <div></div>
-      <div>
-        <p class="figure-num">3,600,000<small>years</small></p>
-        <p class="label" style="margin-top:16px">At minimum. The age of the youngest Megalodon fossils.</p>
-        <div class="age-notes">
-          <div><span class="label">Species</span><p>Otodus megalodon, the largest predatory shark known to have lived.</p></div>
-          <div><span class="label">Period</span><p>Miocene to Pliocene. Teeth fossilize as minerals replace the original enamel and root.</p></div>
-          <div><span class="label">Color</span><p>Set by the sediment each tooth rested in: grey, black, tan or blue.</p></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Chapter II -->
-<!-- The descent: paper to black water -->
-<div class="descent" id="descent">
-  <p class="wrap label">Entering the water</p>
-  <p class="wrap label lo">Black water. Visibility near zero.</p>
-</div>
-
-<section class="deep" id="method" aria-labelledby="c2">
+<main>
+<section class="hero" id="home">
   <canvas class="sediment" aria-hidden="true"></canvas>
-  <div class="wrap deep-grid">
-    <div class="deep-pin">
-      <div class="ch-num">Chapter II<b>The method</b></div>
-      <h2 id="c2">We sell the dive, not just the tooth.</h2>
-      <p>Big wholesale sellers can't tell you where their teeth came from. We can, because we found every one.</p>
-      <p class="step-ind" aria-hidden="true"><span id="stepNow">i</span> / iv</p>
+  <div class="wrap">
+    <div>
+      <h1 class="brand" id="brand">Paleo Treasures</h1>
+      <p class="slogan"><span>Where Primitive Meets Prestige</span></p>
+      <p class="lede"><a href="https://paleotreasures.com/terms#5-authenticity-guarantee">100% guaranteed authentic</a> fossil Megalodon teeth found by hand. Every piece tells a story, now it's your turn to become a part of that story.</p>
+      <div class="cta"><a class="btn" href="#meg-collector">Shop Megalodon teeth</a><a class="btn ghost" href="#ev-drops">See the next drop</a></div>
     </div>
-    <ol class="dsteps">
-      <li data-s="i"><span class="roman">i.</span><h3>The dive</h3><p>Black water, low visibility, hands in the gravel.</p></li>
-      <li data-s="ii"><span class="roman">ii.</span><h3>The find</h3><p>Filmed and logged with site and conditions.</p></li>
-      <li data-s="iii"><span class="roman">iii.</span><h3>Clean and grade</h3><p>Measured, photographed, graded into a tier.</p></li>
-      <li data-s="iv"><span class="roman">iv.</span><h3>The release</h3><p>Premium pieces here. Everyday teeth on eBay, the same week.</p></li>
+    <div class="stage" id="stage" aria-hidden="true">
+      <img class="base" src="assets/hero-tooth.webp" alt="" width="536" height="694" fetchpriority="high">
+      <img class="lit" id="lamp" src="assets/hero-tooth.webp" alt="" width="536" height="694">
+      <div class="glint" id="glint"></div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</section>
+
+<section class="strip" aria-label="Why Paleo Treasures">
+  <div class="wrap">
+    <ul class="stagger">
+      <li><b>Personally Found</b><small>Every tooth recovered by hand from land to sea</small></li>
+      <li><b>Authenticity Guarantee</b><small>COA and acrylic display stand included with every tooth purchased</small></li>
+      <li><b>Honest Grading</b><small>Repairs and restoration always disclosed</small></li>
+      <li><b>Free Shipping</b><small>On orders over $100</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="megalodon">
+  <div class="wrap">
+    <div class="head rv">
+      <div><h2>Megalodon teeth</h2></div>
+      <p>Browse our selection of top quality pieces and make an unforgettable statement with your collection. Looking for something else? Check out <a href="https://www.ebay.com/usr/paleo_treasures">our eBay</a> for weekly auction listings.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Megalodon teeth" id="megtabs"></div>
+    <div class="grid panel" id="meggrid" role="tabpanel" tabindex="0"></div>
+    <p class="note" style="margin-top:16px">Sample listings and prices for layout. Swap in your own teeth, photos and prices.</p>
+    <div class="tierinfo stagger">
+      <div><b>Collector</b>Large, complete, sharp serrations, strong enamel and color. Fixed price, numbered drop, certificate with dive details.</div>
+      <div><b>Signature</b>Quality display teeth, curated sets, framed and mounted pieces. Fixed price, ready to gift or display.</div>
+      <div><b>Everyday</b>Smaller, partial or repaired teeth and mixed lots. Sold at auction on our eBay store every few weeks.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="merch">
+  <div class="wrap">
+    <div class="head rv">
+      <div><h2>Merchandise</h2></div>
+      <p>Gear for people who'd rather be diving. Apparel, display pieces and gift sets with the Paleo Treasures mark.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Merchandise" id="merchtabs"></div>
+    <div class="grid panel" id="merchgrid" role="tabpanel" tabindex="0"></div>
+    <p class="note" style="margin-top:16px">Sample products and prices for layout.</p>
+  </div>
+</section>
+
+<section class="sec" id="events">
+  <div class="wrap">
+    <div class="head rv">
+      <div><h2>Events</h2></div>
+      <p>Numbered drops after every dive, plus fossil shows and pop-ups where you can see the teeth in person.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Events" id="evtabs"></div>
+    <div class="evs panel" id="evlist" role="tabpanel" tabindex="0"></div>
+    <p class="note" style="margin-top:16px">Sample events and dates for layout. Replace with your real schedule.</p>
+  </div>
+</section>
+
+<section class="sec alt story" id="story">
+  <div class="wrap">
+    <div class="rv">
+      
+      <h2>We sell the dive, not just the tooth</h2>
+      <p class="lead">Big wholesale sellers can't tell you where their teeth came from. We can, because we found every one. Go out and explore: this is what's waiting down there.</p>
+      <a class="btn ghost" href="#join">Get dive logs by email</a>
+    </div>
+    <ol class="steps" id="steps">
+      <li><b>1</b><div><strong>The dive</strong><span>Black water, low visibility, hands in the gravel.</span></div></li>
+      <li><b>2</b><div><strong>The find</strong><span>Filmed and logged with site and conditions.</span></div></li>
+      <li><b>3</b><div><strong>Clean and grade</strong><span>Measured, photographed, graded into a tier.</span></div></li>
+      <li><b>4</b><div><strong>The drop</strong><span>Premium pieces here, everyday teeth on eBay, same week.</span></div></li>
     </ol>
   </div>
 </section>
 
-<!-- The find: flashlight reveal -->
-<section class="find" id="find" aria-labelledby="cf">
+<section class="join" id="join">
   <canvas class="sediment" aria-hidden="true"></canvas>
-  <img src="assets/hero-tooth.webp" alt="A Megalodon tooth lit by a diver's light in dark water" width="536" height="694" loading="lazy">
-  <div class="lamp" id="lamp" aria-hidden="true"></div>
-  <div class="find-cap">
-    <p class="label" id="lampHint">Move your light</p>
-    <h2 id="cf">Found by touch,<br><em>before it is ever seen.</em></h2>
-  </div>
-</section>
-
-<!-- The ascent: black water back to the gallery -->
-<div class="ascent" aria-hidden="true">
-  <p class="wrap label">Surfacing</p>
-</div>
-
-<!-- Chapter III -->
-<section class="chapter" id="catalogue" aria-labelledby="c3">
   <div class="wrap">
-    <div class="ch-head rv">
-      <div class="ch-num">Chapter III<b>The catalogue</b></div>
-      <div><h2 id="c3">Current objects.</h2>
-        <p>Each piece ships with a certificate of authenticity, its dive record and an acrylic display stand.</p></div>
-    </div>
-    <div class="filters" role="group" aria-label="Filter by grade" id="filters">
-      <button type="button" aria-pressed="true" data-f="all">All</button>
-      <button type="button" aria-pressed="false" data-f="collector">Collector</button>
-      <button type="button" aria-pressed="false" data-f="signature">Signature</button>
-      <span class="label count" id="count" aria-live="polite"></span>
-    </div>
-    <ul class="cat" id="cat"></ul>
-    <p class="cat-note">Sample listings and prices for layout. Smaller, partial and repaired teeth are auctioned on <a href="https://www.ebay.com/usr/paleo_treasures">our eBay store</a>.</p>
-  </div>
-</section>
-
-<!-- Chapter IV -->
-<section class="chapter" id="guarantee" aria-labelledby="c4">
-  <div class="wrap">
-    <div class="ch-head rv">
-      <div class="ch-num">Chapter IV<b>The guarantee</b></div>
-      <div><h2 id="c4">Nothing hidden.</h2></div>
-    </div>
-    <div class="terms rv">
-      <div><h3>Authentic</h3><p>Every tooth is 100% guaranteed genuine fossil, for life.</p></div>
-      <div><h3>Disclosed</h3><p>Repairs and restoration are always stated in the listing.</p></div>
-      <div><h3>Documented</h3><p>Certificate of authenticity and dive record with each tooth.</p></div>
-      <div><h3>Delivered</h3><p>Free shipping on orders over $100.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- Also -->
-<section class="chapter" id="also" aria-label="Display pieces and upcoming events">
-  <div class="wrap index">
     <div class="rv">
-      <p class="label" style="margin-bottom:12px">Also available</p>
-      <h3>Display and gifts</h3>
-      <ul class="rows">
-        <li><div><b>Riker display case</b><span>Glass front, cotton fill</span></div><span class="v">$34</span></li>
-        <li><div><b>Walnut mount kit</b><span>Base, pins and brass plate</span></div><span class="v">$48</span></li>
-        <li><div><b>Diver starter box</b><span>Real Meg tooth, card and stand</span></div><span class="v">$85</span></li>
-        <li><div><b>Expedition hoodie</b><span>Black, embroidered tooth mark</span></div><span class="v">$64</span></li>
-      </ul>
+      <h2>Join the dive list</h2>
+      <p>First look at every drop, dive logs from the field, and subscriber-only giveaways.</p>
+      <form id="signup" novalidate>
+        <div class="field"><label for="email" class="sr-only">Email address</label>
+          <input id="email" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" aria-describedby="msg" required></div>
+        <button class="btn" type="submit">Sign me up</button>
+        <p id="msg" role="status" aria-live="polite"></p>
+      </form>
     </div>
-    <div class="rv">
-      <p class="label" style="margin-bottom:12px">Calendar</p>
-      <h3>Releases and shows</h3>
-      <ul class="rows ev">
-        <li><span class="d">10 Jan</span><div><b>Dive Release No. 12</b><span>Collector and Signature teeth. Opens 7 pm ET.</span></div><a class="link" href="#list">Notify</a></li>
-        <li><span class="d">24 Jan</span><div><b>Regional fossil and gem show</b><span>See the Collector teeth in person.</span></div><span></span></li>
-        <li><span class="d">7 Feb</span><div><b>Dive Release No. 13</b><span>Numbered release plus the eBay batch.</span></div><a class="link" href="#list">Notify</a></li>
-        <li><span class="d">21 Feb</span><div><b>Dive shop pop-up</b><span>Dive stories and a live cleaning demo.</span></div><span></span></li>
-      </ul>
+    <div class="ebay rv">
+      <h3>Everyday teeth on eBay</h3>
+      <p>Smaller teeth, mixed lots and auctions every few weeks. Follow our eBay store to catch the next batch.</p>
+      <a class="btn" href="https://www.ebay.com/usr/paleo_treasures">Visit our eBay store</a>
     </div>
-  </div>
-  <p class="wrap cat-note">Sample products and dates for layout.</p>
-</section>
-
-<!-- Climax CTA -->
-<section class="closing" id="list" aria-labelledby="c5">
-  <div class="wrap">
-    <p class="label">The list</p>
-    <h2 id="c5">First access to <em>every release.</em></h2>
-    <p>Numbered releases go to the list before anyone else, along with dive logs from the field.</p>
-    <form class="signup" id="signup" novalidate>
-      <label for="email" class="sr-only">Email address</label>
-      <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="Email address" aria-describedby="msg" required>
-      <button type="submit">Join</button>
-    </form>
-    <p id="msg" role="status" aria-live="polite"></p>
-    <p class="ebay">Everyday teeth and lots are auctioned every few weeks on <a href="https://www.ebay.com/usr/paleo_treasures">eBay</a>.</p>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap f">
-    <div><a class="wordmark" href="#top">Paleo Treasures</a><p>© <span id="yr"></span> Paleo Treasures. Where primitive meets prestige.</p></div>
-    <nav aria-label="Footer">
-      <a href="#catalogue">Catalogue</a><a href="https://www.ebay.com/usr/paleo_treasures">eBay store</a>
-      <a href="https://paleotreasures.com/terms">Terms</a><a href="https://paleotreasures.com/privacy">Privacy</a>
-    </nav>
+  <div class="wrap">
+    <div class="fgrid" id="fgrid">
+      <div><div class="fbrand"><img src="assets/logo.png" alt="" width="34" height="44"><span class="wordmark">Paleo Treasures</span></div>
+        <p>Where Primitive Meets Prestige. Diver-found fossil Megalodon teeth with the story of every find.</p></div>
+    </div>
+    <div class="legal"><span>© <span id="yr"></span> Paleo Treasures</span><span><a href="https://paleotreasures.com/terms">Terms and Conditions</a><a href="https://paleotreasures.com/privacy">Privacy Policy</a></span></div>
   </div>
 </footer>
 
-<div class="compare" role="note">Redesign v2 · <a href="/v1.html">v1</a> · <a href="https://paleotreasures.com" target="_blank" rel="noopener">Live</a></div>
+<div class="compare" role="note">Redesign v3 · <a href="/v2.html">v2</a> · <a href="/v1.html">v1</a> · <a href="https://paleotreasures.com" target="_blank" rel="noopener">Live</a></div>
 
 <script>
 {
-const OBJ=[
-  ['041','collector','Megalodon, 5.9 in','Complete, sharp serrations, blue-grey enamel','Dive 41 · Black water river','$1,450','none'],
-  ['038','collector','Megalodon, 5.4 in','Full root, gold-tan blade, natural','Dive 38 · Offshore ledge','$1,150','sepia(.5) saturate(1.2)'],
-  ['036','collector','Megalodon, 5.1 in','Glossy black enamel, crisp tip','Dive 36 · River bend','$980','brightness(.7) contrast(1.25)'],
-  ['033','signature','Mounted Megalodon, 4.2 in','Walnut base, engraved plate','Dive 33','$420','sepia(.25)'],
-  ['029','signature','Megalodon and Great White pair','Matched set in riker case','Dives 29 and 31','$360','sepia(.75) brightness(.95)'],
-  ['035','signature','Shadow box, 3.8 in','Framed with dive log card','Dive 35','$295','grayscale(1) brightness(1.1)']
-];
-const cat=document.getElementById('cat');
-cat.innerHTML=OBJ.map(([n,g,t,d,dive,p,f])=>`<li class="obj" data-g="${g}">
-  <div class="ph"><img src="assets/hero-tooth.webp" alt="" width="536" height="694" loading="lazy" decoding="async" style="filter:${f}"></div>
-  <div class="meta"><span class="label">No. ${n}</span><span class="label">${g}</span></div>
-  <h3>${t}</h3><p class="spec">${d}</p><p class="spec">${dive}</p>
-  <div class="foot"><span class="price">${p}</span><a class="link" href="#list" aria-label="Reserve ${t}">Reserve</a></div></li>`).join('');
-const items=[...cat.children],count=document.getElementById('count');
-const filt=f=>{let n=0;items.forEach(li=>{const show=f==='all'||li.dataset.g===f;li.hidden=!show;if(show)n++});count.textContent=n+(n===1?' object':' objects')};
-document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));filt(b.dataset.f)});
-filt('all');
-
-// mobile menu
-const mb=document.getElementById('menuBtn'),dr=document.getElementById('drawer');
-const set=o=>{dr.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'};
-mb.addEventListener('click',()=>set(!dr.classList.contains('open')));
-dr.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open')){set(false);mb.focus()}});
-
-// reading progress + reveal (skipped under reduced motion)
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const NAV=[
+ {id:'megalodon',label:'Megalodon Teeth',items:[
+  ['meg-collector','Collector grade','Large, complete, top enamel. Numbered and certified.'],
+  ['meg-signature','Signature pieces','Display teeth, curated sets, framed mounts.'],
+  ['meg-everyday','Everyday and lots','Auctioned on our eBay store every few weeks.'],
+  ['story','How we find them','The dive behind every tooth.']]},
+ {id:'merch',label:'Merchandise',items:[
+  ['merch-apparel','Apparel','Tees, hoodies and hats.'],
+  ['merch-display','Display and mounts','Stands, shadow boxes, riker cases.'],
+  ['merch-gifts','Gift sets','Ready-to-give boxes with a real tooth.']]},
+ {id:'events',label:'Events',items:[
+  ['ev-drops','Upcoming drops','Numbered releases after each dive.'],
+  ['ev-shows','Shows and pop-ups','Fossil shows, dive shops, markets.'],
+  ['ev-past','Past events','Recaps and the best finds.']]}
+];
+const nl=document.getElementById('navlist');
+nl.innerHTML=NAV.map((g,i)=>`<li><button class="top" id="t${i}" aria-expanded="false" aria-controls="m${i}">${g.label}<i></i></button><ul class="menu" id="m${i}">${g.items.map(([h,t,s])=>`<li><a href="#${h}"><b>${t}</b><small>${s}</small></a></li>`).join('')}</ul></li>`).join('');
+const tops=[...nl.querySelectorAll('.top')];
+const close=except=>tops.forEach(b=>{if(b!==except){b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).classList.remove('open')}});
+const wide=matchMedia('(min-width:961px)');
+tops.forEach(b=>{
+ const m=document.getElementById(b.getAttribute('aria-controls'));
+ const set=o=>{b.setAttribute('aria-expanded',o);m.classList.toggle('open',o)};
+ b.addEventListener('click',e=>{e.stopPropagation();const o=b.getAttribute('aria-expanded')!=='true';close(b);set(o)});
+ const li=b.parentElement;let tm;
+ li.addEventListener('mouseenter',()=>{if(wide.matches){clearTimeout(tm);close(b);set(true)}});
+ li.addEventListener('mouseleave',()=>{if(wide.matches){tm=setTimeout(()=>set(false),200)}});
+ li.addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);b.focus()}});
+});
+document.addEventListener('click',()=>close());
+const burger=document.getElementById('burger'),nav=document.getElementById('nav');
+burger.addEventListener('click',e=>{e.stopPropagation();const o=!nav.classList.contains('show');nav.classList.toggle('show',o);burger.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.menu a')){close();nav.classList.remove('show');burger.setAttribute('aria-expanded','false')}});
+
+const TINT={'#7f8a99':'none','#b39b6a':'sepia(.55) saturate(1.25)','#2b2d2a':'brightness(.72) contrast(1.25)','#8b8e85':'grayscale(.6)','#a59a80':'sepia(.35)','#6f7466':'grayscale(1) brightness(.9)','#7c7a70':'grayscale(.8) brightness(.95)','#9a8f74':'sepia(.45) brightness(.95)','#5f6358':'grayscale(1) brightness(.75)'};
+const MEG={
+ 'meg-collector':['Collector',[
+  ['Megalodon, 5.9 in','Complete, sharp serrations, blue-grey enamel','Dive #41 · Black water river','$1,450','#7f8a99'],
+  ['Megalodon, 5.4 in','Full root, gold-tan blade, natural','Dive #38 · Offshore ledge','$1,150','#b39b6a'],
+  ['Megalodon, 5.1 in','Glossy black enamel, crisp tip','Dive #36 · River bend','$980','#2b2d2a']]],
+ 'meg-signature':['Signature',[
+  ['Mounted Megalodon, 4.2 in','On walnut base with engraved plate','Dive #33','$420','#8b8e85'],
+  ['Meg and Great White pair','Matched display set in riker case','Dives #29 and #31','$360','#a59a80'],
+  ['Shadow box, 3.8 in','Framed with dive log card','Dive #35','$295','#6f7466']]],
+ 'meg-everyday':['Everyday',[
+  ['Megalodon, 3.1 in','Partial root, good serrations','Auctioned on eBay','From $65','#7c7a70'],
+  ['Mixed lot, 10 teeth','Meg, Snaggletooth and Great White','Auctioned on eBay','From $90','#9a8f74'],
+  ['Starter Meg, 2.4 in','Repaired tip, disclosed','Buy It Now on eBay','$45','#5f6358']]]
+};
+const MER={
+ 'merch-apparel':[['Logo tee','OD green, heavyweight cotton','$32'],['Expedition hoodie','Black, embroidered tooth mark','$64'],['Field cap','Grey, structured, curved bill','$28']],
+ 'merch-display':[['Acrylic tooth stand','Fits teeth 2 to 7 inches','$18'],['Riker display case','Glass front, cotton fill','$34'],['Walnut mount kit','Base, pins and brass plate','$48']],
+ 'merch-gifts':[['Diver starter box','Real Meg tooth, card and stand','$85'],['Young explorer kit','Three small teeth and ID guide','$39'],['Gift card','Any amount, emailed','From $25']]
+};
+const EV={
+ 'ev-drops':[['Jan','10','Drop','Dive Drop No. 12','Collector and Signature teeth from the January dives. Website opens 7 pm ET.','Get notified'],['Feb','7','Drop','Dive Drop No. 13','Numbered release plus the Everyday eBay auction batch the same week.','Get notified']],
+ 'ev-shows':[['Jan','24','Show','Regional fossil and gem show','See the Collector teeth in person and talk through how they were found.','Details'],['Feb','21','Pop-up','Dive shop pop-up','Tooth table, dive stories, and a live cleaning demo.','Details']],
+ 'ev-past':[['Dec','6','Recap','Dive Drop No. 11','Best find: a 5.9 inch blue-grey Megalodon tooth.','Read recap']]
+};
+const ICON={
+ 'merch-apparel':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".9" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/></svg>',
+ 'merch-display':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".9" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15"/><path d="M9 7h6l-3 8z"/><path d="M2 21h20"/></svg>',
+ 'merch-gifts':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".9" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8C10 4 6.5 4 7 6.5S12 8 12 8zm0 0c2-4 5.5-4 5-1.5S12 8 12 8z"/></svg>'
+};
+const EBAY='https://www.ebay.com/usr/paleo_treasures';
+
+const pickers={};
+function tabs(boxId,panelId,keys,labels,render){
+ const box=document.getElementById(boxId),panel=document.getElementById(panelId);
+ box.innerHTML=keys.map((k,i)=>`<button class="tab" role="tab" id="${k}" aria-controls="${panelId}" aria-selected="${i===0}" tabindex="${i?-1:0}">${labels[i]}</button>`).join('')+'<span class="ink" aria-hidden="true"></span>';
+ const btns=[...box.querySelectorAll('.tab')],ink=box.querySelector('.ink');
+ const place=b=>{ink.style.width=b.offsetWidth+'px';ink.style.transform=`translateX(${b.offsetLeft}px)`;ink.style.top=(b.offsetTop+b.offsetHeight-1)+'px'};
+ let first=true;
+ const pick=(k,focus)=>{const b=document.getElementById(k);
+  btns.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});place(b);if(focus)b.focus();
+  panel.setAttribute('aria-labelledby',k);
+  if(first||calm){panel.innerHTML=render(k);first=false;return}
+  panel.classList.add('swap');setTimeout(()=>{panel.innerHTML=render(k);requestAnimationFrame(()=>panel.classList.remove('swap'))},220)};
+ box.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)pick(t.id)});
+ box.addEventListener('keydown',e=>{const i=btns.indexOf(document.activeElement);if(i<0)return;const n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:btns.length-1}[e.key];if(n===undefined)return;e.preventDefault();pick(keys[(n+keys.length)%keys.length],true)});
+ addEventListener('resize',()=>place(btns.find(x=>x.getAttribute('aria-selected')==='true')));
+ document.fonts&&document.fonts.ready.then(()=>place(btns.find(x=>x.getAttribute('aria-selected')==='true')));
+ pick(keys[0]);keys.forEach(k=>pickers[k]=pick);
+}
+tabs('megtabs','meggrid',Object.keys(MEG),['Collector grade','Signature pieces','Everyday and lots'],k=>{const [tier,list]=MEG[k];
+ return list.map(([n,d,dive,p,c])=>`<article class="card"><div class="pic"><span class="tag">${tier}</span><img src="assets/hero-tooth.webp" alt="" width="536" height="694" loading="lazy" decoding="async" style="filter:${TINT[c]} brightness(1.15) contrast(1.05) drop-shadow(0 18px 22px rgba(0,0,0,.6))"></div>
+  <div class="body"><h3>${n}</h3><div class="d">${d}</div><div class="meta">${dive}</div><div class="row"><span class="price">${p}</span>${tier==='Everyday'?`<a class="btn ghost sm" href="${EBAY}">On eBay</a>`:'<a class="btn sm" href="#join">Reserve</a>'}</div></div></article>`).join('')});
+tabs('merchtabs','merchgrid',Object.keys(MER),['Apparel','Display and mounts','Gift sets'],k=>MER[k].map(([n,d,p])=>`<article class="card"><div class="pic">${ICON[k]}</div><div class="body"><h3>${n}</h3><div class="meta">${d}</div><div class="row"><span class="price">${p}</span><a class="btn ghost sm" href="#join">Notify me</a></div></div></article>`).join(''));
+tabs('evtabs','evlist',Object.keys(EV),['Upcoming drops','Shows and pop-ups','Past events'],k=>EV[k].map(([m,d,kind,t,s,b])=>`<article class="ev"><div class="date"><b>${d}</b><span>${m}</span></div><div><span class="kind">${kind}</span><h3>${t}</h3><p>${s}</p></div><a class="btn ghost sm" href="#join">${b}</a></article>`).join(''));
+
+document.getElementById('fgrid').insertAdjacentHTML('beforeend',NAV.map(g=>`<div><h4>${g.label}</h4><ul>${g.items.map(([h,t])=>`<li><a href="#${h}">${t}</a></li>`).join('')}</ul></div>`).join(''));
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// hash routing: sub-items open the right tab and scroll to its section
+const route=()=>{const h=location.hash.slice(1),map={meg:'megalodon',merch:'merch',ev:'events'},pre=h.split('-')[0];
+ if(h.includes('-')&&map[pre]&&pickers[h]){pickers[h](h);document.getElementById(map[pre]).scrollIntoView({behavior:calm?'auto':'smooth'})}};
+addEventListener('hashchange',route);route();
+
+// reveal + story line
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');if(x.target.id==='steps')x.target.style.setProperty('--p',1);io.unobserve(x.target)}}),{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('.rv,.stagger,#steps').forEach(el=>calm?(el.classList.add('in'),el.style.setProperty('--p',1)):io.observe(el));
+
 if(!calm){
-  const bar=document.getElementById('progress');let tick=false;
-  addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const h=document.documentElement;bar.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)||0})`;tick=false})},{passive:true});
-  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-}else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+ // metallic sheen across the brand name, once
+ document.fonts.ready.then(()=>document.getElementById('brand').classList.add('lit'));
 
-// step tracker in the dark chapter (readable state also works with no JS: all steps listed)
-const steps=[...document.querySelectorAll('.dsteps li')],stepNow=document.getElementById('stepNow');
-if(calm)steps.forEach(s=>s.classList.add('on'));
-else{const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){steps.forEach(s=>s.classList.toggle('on',s===x.target));stepNow.textContent=x.target.dataset.s}}),{rootMargin:'-45% 0px -45% 0px'});
-  steps.forEach(s=>so.observe(s))}
+ // the light across the tooth: sweeps on its own, follows the pointer when it is over the hero
+ const hero=document.getElementById('home'),stage=document.getElementById('stage'),lamp=document.getElementById('lamp'),glint=document.getElementById('glint');
+ let user=0,heroOn=true,t0=performance.now();
+ const setLight=(x,y)=>{lamp.style.setProperty('--x',x);lamp.style.setProperty('--y',y);glint.style.setProperty('--x',x);glint.style.setProperty('--y',y)};
+ hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;user=performance.now();const r=stage.getBoundingClientRect();
+  setLight((e.clientX-r.left)+'px',(e.clientY-r.top)+'px')});
+ const sweep=t=>{if(!heroOn)return;if(t-user>2500){const s=(t-t0)/1000;
+   setLight((50+28*Math.sin(s*.55))+'%',(45+26*Math.sin(s*.9+1))+'%')}
+  requestAnimationFrame(sweep)};
+ new IntersectionObserver(es=>{heroOn=es[0].isIntersecting;if(heroOn)requestAnimationFrame(sweep)}).observe(hero);
 
-if(!calm){
-  // hero: slow drift on scroll, gentle tilt toward the pointer
-  const fig=document.getElementById('heroFig'),img=document.getElementById('heroImg');
-  const fine=matchMedia('(pointer:fine)').matches;
-  if(fine)fig.addEventListener('pointermove',e=>{const r=fig.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    img.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg) scale(1.03)`});
-  fig.addEventListener('pointerleave',()=>img.style.transform='');
-
-  // depth gauge: 0 m at the surface, deepest at the find, back to 0 on surfacing
-  const gauge=document.getElementById('gauge'),gVal=document.getElementById('gVal'),gFill=document.getElementById('gFill');
-  const descent=document.getElementById('descent'),find=document.getElementById('find'),ascent=document.querySelector('.ascent');
-  const MAX=9.0;let tk=false;
-  const onScroll=()=>{tk=false;const mid=scrollY+innerHeight/2,top=descent.offsetTop,deep=find.offsetTop+find.offsetHeight/2,end=ascent.offsetTop+ascent.offsetHeight;
-    fig.style.transform=`translateY(${Math.min(scrollY,900)*-.08}px)`;
-    let d=0;if(mid>top&&mid<=deep)d=MAX*(mid-top)/(deep-top);else if(mid>deep&&mid<end)d=MAX*(1-(mid-deep)/(end-deep));
-    gauge.classList.toggle('show',mid>top&&mid<end);gVal.textContent=d.toFixed(1)+' m';gFill.style.top=(d/MAX*155)+'px'};
-  addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
-
-  // flashlight: follows the pointer; sweeps on its own for touch screens
-  const lamp=document.getElementById('lamp'),hint=document.getElementById('lampHint');let user=false,t0=performance.now(),findOn=false;
-  find.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;user=true;const r=find.getBoundingClientRect();
-    lamp.style.setProperty('--x',(e.clientX-r.left)+'px');lamp.style.setProperty('--y',(e.clientY-r.top)+'px')});
-  if(!fine)hint.textContent='';
-  const sweep=t=>{if(!findOn)return;if(!user){const s=(t-t0)/1000;lamp.style.setProperty('--x',(50+28*Math.sin(s*.5))+'%');lamp.style.setProperty('--y',(42+14*Math.sin(s*.83))+'%')}requestAnimationFrame(sweep)};
-  new IntersectionObserver(es=>{findOn=es[0].isIntersecting;if(findOn)requestAnimationFrame(sweep)}).observe(find);
-
-  // drifting sediment in the dark sections
-  document.querySelectorAll('.sediment').forEach(cv=>{
-    const ctx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);let W,H,P=[],on=false;
-    const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-      P=Array.from({length:Math.round(W*H/16000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,a:Math.random()*.35+.08,v:Math.random()*.25+.05,w:Math.random()*6.28}))};
-    const draw=()=>{if(!on)return;ctx.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;p.w+=.01;p.x+=Math.sin(p.w)*.15;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}
-      ctx.globalAlpha=p.a;ctx.fillStyle='#e7e2d2';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fill()}requestAnimationFrame(draw)};
-    new ResizeObserver(size).observe(cv);
-    new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on)requestAnimationFrame(draw)}).observe(cv);
-  });
+ // drifting sediment in the hero and the dive-list band
+ document.querySelectorAll('.sediment').forEach(cv=>{
+  const ctx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);let W,H,P=[],on=false;
+  const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+   P=Array.from({length:Math.round(W*H/18000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,a:Math.random()*.3+.06,v:Math.random()*.22+.04,w:Math.random()*6.28}))};
+  const draw=()=>{if(!on)return;ctx.clearRect(0,0,W,H);ctx.fillStyle='#e4e8cf';for(const p of P){p.y-=p.v;p.w+=.01;p.x+=Math.sin(p.w)*.14;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}
+   ctx.globalAlpha=p.a;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fill()}requestAnimationFrame(draw)};
+  new ResizeObserver(size).observe(cv);
+  new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on)requestAnimationFrame(draw)}).observe(cv);
+ });
 }
 
-// signup (preview only)
-const form=document.getElementById('signup'),email=document.getElementById('email'),msg=document.getElementById('msg');
-form.addEventListener('submit',e=>{e.preventDefault();const ok=/^\S+@\S+\.\S+$/.test(email.value.trim());
-  email.setAttribute('aria-invalid',!ok);msg.className=ok?'':'err';
-  msg.textContent=ok?'Thank you. (Preview only: this will connect once an email service is chosen.)':'Please enter a valid email address, like name@example.com.';
-  if(!ok)email.focus()});
-document.getElementById('yr').textContent=new Date().getFullYear();
+// signup (same preview behaviour as the live site)
+document.getElementById('signup').addEventListener('submit',e=>{
+ e.preventDefault();const em=document.getElementById('email'),v=em.value.trim(),m=document.getElementById('msg'),ok=/^\S+@\S+\.\S+$/.test(v);
+ em.setAttribute('aria-invalid',!ok);m.className=ok?'':'err';
+ m.textContent=ok?'Thanks! (Preview only: this form will connect once you choose an email service.)':'Please enter a valid email address.';
+ if(!ok)em.focus();
+});
 }
 </script>
 </body>
