@@ -304,7 +304,7 @@ footer a:hover{color:var(--g3)}
       <div><h2>Megalodon teeth</h2></div>
       <p>Browse our selection of top quality pieces and make an unforgettable statement with your collection. Looking for something else? Check out <a href="https://www.ebay.com/usr/paleo_treasures">our eBay</a> for weekly auction listings.</p>
     </div>
-    <div class="tabs" role="tablist" aria-label="Megalodon teeth" id="megtabs"></div>
+    <div class="tabs" role="tablist" aria-label="Megalodon teeth" id="megtabs" hidden></div>
     <div class="grid panel" id="meggrid" role="tabpanel" tabindex="0"></div>
     <p class="note" style="margin-top:16px">Sample listings and prices for layout. Swap in your own teeth, photos and prices.</p>
   </div>
@@ -373,9 +373,7 @@ footer a:hover{color:var(--g3)}
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const NAV=[
  {id:'megalodon',label:'Megalodon Teeth',items:[
-  ['meg-collector','Collector grade','Large, complete, top enamel. Numbered and certified.'],
-  ['meg-signature','Signature pieces','Display teeth, curated sets, framed mounts.'],
-  ['meg-everyday','Everyday and lots','Auctioned on our eBay store every few weeks.']]},
+  ['meg-collector','Collector grade','Large, complete, top enamel. Numbered and certified.']]},
  {id:'merch',label:'Apparel',items:[
   ['merch-apparel','Apparel','Tees, hoodies and hats.']]},
  {id:'events',label:'Events',items:[
@@ -407,21 +405,13 @@ const MEG={
  'meg-collector':['Collector',[
   ['Megalodon, 5.9 in','Complete, sharp serrations, blue-grey enamel','Dive #41 · Black water river','$1,450','#7f8a99'],
   ['Megalodon, 5.4 in','Full root, gold-tan blade, natural','Dive #38 · Offshore ledge','$1,150','#b39b6a'],
-  ['Megalodon, 5.1 in','Glossy black enamel, crisp tip','Dive #36 · River bend','$980','#2b2d2a']]],
- 'meg-signature':['Signature',[
-  ['Mounted Megalodon, 4.2 in','On walnut base with engraved plate','Dive #33','$420','#8b8e85'],
-  ['Meg and Great White pair','Matched display set in riker case','Dives #29 and #31','$360','#a59a80'],
-  ['Shadow box, 3.8 in','Framed with dive log card','Dive #35','$295','#6f7466']]],
- 'meg-everyday':['Everyday',[
-  ['Megalodon, 3.1 in','Partial root, good serrations','Auctioned on eBay','From $65','#7c7a70'],
-  ['Mixed lot, 10 teeth','Meg, Snaggletooth and Great White','Auctioned on eBay','From $90','#9a8f74'],
-  ['Starter Meg, 2.4 in','Repaired tip, disclosed','Buy It Now on eBay','$45','#5f6358']]]
+  ['Megalodon, 5.1 in','Glossy black enamel, crisp tip','Dive #36 · River bend','$980','#2b2d2a']]]
 };
 const MER={
  'merch-apparel':[['Logo tee','OD green, heavyweight cotton','$32'],['Expedition hoodie','Black, embroidered tooth mark','$64'],['Field cap','Grey, structured, curved bill','$28']]
 };
 const EV={
- 'ev-drops':[['Jan','10','Drop','Dive Drop No. 12','Collector and Signature teeth from the January dives. Website opens 7 pm ET.','Get notified'],['Feb','7','Drop','Dive Drop No. 13','Numbered release plus the Everyday eBay auction batch the same week.','Get notified']],
+ 'ev-drops':[['Jan','10','Drop','Dive Drop No. 12','Collector grade teeth from the January dives. Website opens 7 pm ET.','Get notified'],['Feb','7','Drop','Dive Drop No. 13','Numbered release plus the Everyday eBay auction batch the same week.','Get notified']],
  'ev-shows':[['Jan','24','Show','Regional fossil and gem show','See the Collector teeth in person and talk through how they were found.','Details'],['Feb','21','Pop-up','Dive shop pop-up','Tooth table, dive stories, and a live cleaning demo.','Details']],
  'ev-past':[['Dec','6','Recap','Dive Drop No. 11','Best find: a 5.9 inch blue-grey Megalodon tooth.','Read recap']]
 };
@@ -448,7 +438,7 @@ function tabs(boxId,panelId,keys,labels,render){
  document.fonts&&document.fonts.ready.then(()=>place(btns.find(x=>x.getAttribute('aria-selected')==='true')));
  pick(keys[0]);keys.forEach(k=>pickers[k]=pick);
 }
-tabs('megtabs','meggrid',Object.keys(MEG),['Collector grade','Signature pieces','Everyday and lots'],k=>{const [tier,list]=MEG[k];
+tabs('megtabs','meggrid',Object.keys(MEG),['Collector grade'],k=>{const [tier,list]=MEG[k];
  return list.map(([n,d,dive,p,c])=>`<article class="card"><div class="pic"><span class="tag">${tier}</span><img src="assets/hero-tooth.webp" alt="" width="536" height="694" loading="lazy" decoding="async" style="filter:${TINT[c]} brightness(1.15) contrast(1.05) drop-shadow(0 18px 22px rgba(0,0,0,.6))"></div>
   <div class="body"><h3>${n}</h3><div class="d">${d}</div><div class="meta">${dive}</div><div class="row"><span class="price">${p}</span>${tier==='Everyday'?`<a class="btn ghost sm" href="${EBAY}">On eBay</a>`:'<a class="btn sm" href="#join">Reserve</a>'}</div></div></article>`).join('')});
 tabs('merchtabs','merchgrid',Object.keys(MER),['Apparel'],k=>MER[k].map(([n,d,p])=>`<article class="card"><div class="pic">${ICON[k]}</div><div class="body"><h3>${n}</h3><div class="meta">${d}</div><div class="row"><span class="price">${p}</span><a class="btn ghost sm" href="#join">Notify me</a></div></div></article>`).join(''));
