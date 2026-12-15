@@ -142,6 +142,7 @@ nav li{position:relative}
 
 /* Tabs with sliding indicator */
 .tabs{position:relative;display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:36px}
+.tabs[hidden]{display:none}
 .tab{min-height:52px;padding:0 20px;background:none;border:0;color:var(--g1);font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:color .25s}
 .tab:hover{color:var(--g3)}
 .tab[aria-selected=true]{color:#fff}
@@ -312,10 +313,10 @@ footer a:hover{color:var(--g3)}
 <section class="sec alt" id="merch">
   <div class="wrap">
     <div class="head rv">
-      <div><h2>Merchandise</h2></div>
+      <div><h2>Apparel</h2></div>
       <p>Gear for people who'd rather be exploring. Shop the Paleo Treasures signature line of apparel.</p>
     </div>
-    <div class="tabs" role="tablist" aria-label="Merchandise" id="merchtabs"></div>
+    <div class="tabs" role="tablist" aria-label="Apparel" id="merchtabs" hidden></div>
     <div class="grid panel" id="merchgrid" role="tabpanel" tabindex="0"></div>
     <p class="note" style="margin-top:16px">Sample products and prices for layout.</p>
   </div>
