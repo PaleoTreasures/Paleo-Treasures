@@ -57,6 +57,7 @@ nav>ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
 nav li{position:relative}
 .top{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:none;border:0;color:var(--g2);font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:color .2s}
 .top:hover,.top[aria-expanded=true]{color:#fff}
+a.top{text-decoration:none}
 .top i{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--ease)}
 .top[aria-expanded=true] i{transform:translateY(1px) rotate(225deg)}
 .menu{position:absolute;top:calc(100% + 14px);left:-8px;min-width:290px;background:rgba(16,18,13,.97);border:1px solid var(--line);border-top:1px solid var(--od2);padding:10px;list-style:none;margin:0;box-shadow:0 30px 60px rgba(0,0,0,.6);
@@ -373,16 +374,15 @@ footer a:hover{color:var(--g3)}
 {
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const NAV=[
- {id:'megalodon',label:'Megalodon Teeth',items:[
-  ['meg-collector','Collector grade','Large, complete, top enamel. Numbered and certified.']]},
+ {id:'megalodon',label:'Megalodon Teeth',items:[]},
  {id:'merch',label:'Apparel',items:[
   ['merch-apparel','Apparel','Tees, hoodies and hats.']]},
  {id:'events',label:'Events',items:[
   ['ev-upcoming','Upcoming events','Cypress Gardens Fossil Fest, March 6–7.']]}
 ];
 const nl=document.getElementById('navlist');
-nl.innerHTML=NAV.map((g,i)=>`<li><button class="top" id="t${i}" aria-expanded="false" aria-controls="m${i}">${g.label}<i></i></button><ul class="menu" id="m${i}">${g.items.map(([h,t,s])=>`<li><a href="#${h}"><b>${t}</b><small>${s}</small></a></li>`).join('')}</ul></li>`).join('');
-const tops=[...nl.querySelectorAll('.top')];
+nl.innerHTML=NAV.map((g,i)=>g.items.length?`<li><button class="top" id="t${i}" aria-expanded="false" aria-controls="m${i}">${g.label}<i></i></button><ul class="menu" id="m${i}">${g.items.map(([h,t,s])=>`<li><a href="#${h}"><b>${t}</b><small>${s}</small></a></li>`).join('')}</ul></li>`:`<li><a class="top" href="#${g.id}">${g.label}</a></li>`).join('');
+const tops=[...nl.querySelectorAll('button.top')];
 const close=except=>tops.forEach(b=>{if(b!==except){b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).classList.remove('open')}});
 const wide=matchMedia('(min-width:961px)');
 tops.forEach(b=>{
@@ -397,7 +397,7 @@ tops.forEach(b=>{
 document.addEventListener('click',()=>close());
 const burger=document.getElementById('burger'),nav=document.getElementById('nav');
 burger.addEventListener('click',e=>{e.stopPropagation();const o=!nav.classList.contains('show');nav.classList.toggle('show',o);burger.setAttribute('aria-expanded',o)});
-nav.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.menu a')){close();nav.classList.remove('show');burger.setAttribute('aria-expanded','false')}});
+nav.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.menu a,a.top')){close();nav.classList.remove('show');burger.setAttribute('aria-expanded','false')}});
 
 const TINT={'#7f8a99':'none','#b39b6a':'sepia(.55) saturate(1.25)','#2b2d2a':'brightness(.72) contrast(1.25)','#8b8e85':'grayscale(.6)','#a59a80':'sepia(.35)','#6f7466':'grayscale(1) brightness(.9)','#7c7a70':'grayscale(.8) brightness(.95)','#9a8f74':'sepia(.45) brightness(.95)','#5f6358':'grayscale(1) brightness(.75)'};
 const MEG={
@@ -442,7 +442,7 @@ tabs('merchtabs','merchgrid',Object.keys(MER),['Apparel'],k=>MER[k].map(([n,d,p]
 tabs('evtabs','evlist',Object.keys(EV),['Upcoming events'],k=>EV[k].map(([m,d,kind,t,s,b])=>`<article class="ev"><div class="date"><b>${d}</b><span>${m}</span></div><div><span class="kind">${kind}</span><h3>${t}</h3>${s?`<p>${s}</p>`:''}</div>${b?`<a class="btn ghost sm" href="#join">${b}</a>`:''}</article>`).join(''));
 if(Object.keys(EV).length<2){document.getElementById('evtabs').hidden=true;const l=document.getElementById('evlist');l.removeAttribute('role');l.removeAttribute('aria-labelledby');l.removeAttribute('tabindex')}
 
-document.getElementById('fgrid').insertAdjacentHTML('beforeend',NAV.map(g=>`<div><h4>${g.label}</h4><ul>${g.items.map(([h,t])=>`<li><a href="#${h}">${t}</a></li>`).join('')}</ul></div>`).join(''));
+document.getElementById('fgrid').insertAdjacentHTML('beforeend',NAV.map(g=>`<div><h4>${g.items.length?g.label:`<a href="#${g.id}">${g.label}</a>`}</h4><ul>${g.items.map(([h,t])=>`<li><a href="#${h}">${t}</a></li>`).join('')}</ul></div>`).join(''));
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 // fit the brand name on one line, as large as its column allows (Phosphate is wide)
