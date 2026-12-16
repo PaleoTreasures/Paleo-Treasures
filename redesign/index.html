@@ -142,6 +142,7 @@ nav li{position:relative}
 
 /* Tabs with sliding indicator */
 .tabs{position:relative;display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:36px}
+.tabs[hidden]{display:none}
 .tab{min-height:52px;padding:0 20px;background:none;border:0;color:var(--g1);font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:color .25s}
 .tab:hover{color:var(--g3)}
 .tab[aria-selected=true]{color:#fff}
@@ -182,6 +183,7 @@ nav li{position:relative}
 .kind{display:block;font:600 10px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--g1);margin-bottom:8px}
 .ev h3{font-size:28px}
 .ev p{color:var(--g2);font-size:15px;margin-top:6px;max-width:62ch}
+.ev .addr{color:inherit;text-decoration:underline;text-decoration-color:rgba(185,194,127,.5);text-underline-offset:3px}.ev .addr:hover{color:var(--olive)}
 @media(max-width:680px){.ev{grid-template-columns:72px minmax(0,1fr);gap:20px}.ev .btn{grid-column:1/-1;justify-self:start}.date b{font-size:42px}.ev h3{font-size:24px}}
 
 /* Story */
@@ -251,8 +253,6 @@ footer a:hover{color:var(--g3)}
   .steps::after{transform:scaleY(1)}
 }
 
-.compare{position:fixed;right:16px;bottom:16px;z-index:80;background:var(--blk2);border:1px solid var(--line2);padding:10px 14px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--g2)}
-.compare a{color:var(--olive-hi)}
 </style>
 </head>
 <body>
@@ -276,8 +276,8 @@ footer a:hover{color:var(--g3)}
     <div>
       <h1 class="brand" id="brand">Paleo Treasures</h1>
       <p class="slogan"><span>Where Primitive Meets Prestige</span></p>
-      <p class="lede"><a href="https://paleotreasures.com/terms#5-authenticity-guarantee">100% guaranteed authentic</a> fossil Megalodon teeth found by hand. Every piece tells a story, now it's your turn to become a part of that story.</p>
-      <div class="cta"><a class="btn" href="#meg-collector">Shop Megalodon teeth</a><a class="btn ghost" href="#ev-drops">See the next drop</a></div>
+      <p class="lede"><a href="/terms#5-authenticity-guarantee">100% guaranteed authentic</a> fossil Megalodon teeth found by hand. Every piece tells a story, now it's your turn to become a part of that story.</p>
+      <div class="cta"><a class="btn" href="#meg-collector">Shop Megalodon teeth</a><a class="btn ghost" href="#ev-upcoming">See upcoming events</a></div>
     </div>
     <div class="stage" id="stage" aria-hidden="true">
       <img class="base" src="assets/hero-tooth.webp" alt="" width="536" height="694" fetchpriority="high">
@@ -305,7 +305,7 @@ footer a:hover{color:var(--g3)}
       <div><h2>Megalodon teeth</h2></div>
       <p>Browse our selection of top quality pieces and make an unforgettable statement with your collection. Looking for something else? Check out <a href="https://www.ebay.com/usr/paleo_treasures">our eBay</a> for weekly auction listings.</p>
     </div>
-    <div class="tabs" role="tablist" aria-label="Megalodon teeth" id="megtabs"></div>
+    <div class="tabs" role="tablist" aria-label="Megalodon teeth" id="megtabs" hidden></div>
     <div class="grid panel" id="meggrid" role="tabpanel" tabindex="0"></div>
     <p class="note" style="margin-top:16px">Sample listings and prices for layout. Swap in your own teeth, photos and prices.</p>
   </div>
@@ -314,10 +314,10 @@ footer a:hover{color:var(--g3)}
 <section class="sec alt" id="merch">
   <div class="wrap">
     <div class="head rv">
-      <div><h2>Merchandise</h2></div>
-      <p>Gear for people who'd rather be diving. Apparel, display pieces and gift sets with the Paleo Treasures mark.</p>
+      <div><h2>Apparel</h2></div>
+      <p>Gear for people who'd rather be exploring. Shop the Paleo Treasures signature line of apparel.</p>
     </div>
-    <div class="tabs" role="tablist" aria-label="Merchandise" id="merchtabs"></div>
+    <div class="tabs" role="tablist" aria-label="Apparel" id="merchtabs" hidden></div>
     <div class="grid panel" id="merchgrid" role="tabpanel" tabindex="0"></div>
     <p class="note" style="margin-top:16px">Sample products and prices for layout.</p>
   </div>
@@ -327,11 +327,10 @@ footer a:hover{color:var(--g3)}
   <div class="wrap">
     <div class="head rv">
       <div><h2>Events</h2></div>
-      <p>Numbered drops after every dive, plus fossil shows and pop-ups where you can see the teeth in person.</p>
+      <p>Come check us out in person for exclusive offers and browse a wide selection of pieces from the Lowcountry and beyond.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Events" id="evtabs"></div>
     <div class="evs panel" id="evlist" role="tabpanel" tabindex="0"></div>
-    <p class="note" style="margin-top:16px">Sample events and dates for layout. Replace with your real schedule.</p>
   </div>
 </section>
 
@@ -350,7 +349,7 @@ footer a:hover{color:var(--g3)}
       </form>
     </div>
     <div class="ebay rv">
-      <h3>Everyday teeth on eBay</h3>
+      <h3>Discover more on eBay</h3>
       <p>Smaller teeth, mixed lots and auctions every few weeks. Follow our eBay store to catch the next batch.</p>
       <a class="btn" href="https://www.ebay.com/usr/paleo_treasures">Visit our eBay store</a>
     </div>
@@ -364,28 +363,21 @@ footer a:hover{color:var(--g3)}
       <div><div class="fbrand"><img src="assets/logo.png" alt="" width="34" height="44"><span class="wordmark">Paleo Treasures</span></div>
         <p>Where Primitive Meets Prestige. Diver-found fossil Megalodon teeth with the story of every find.</p></div>
     </div>
-    <div class="legal"><span>© <span id="yr"></span> Paleo Treasures</span><span><a href="https://paleotreasures.com/terms">Terms and Conditions</a><a href="https://paleotreasures.com/privacy">Privacy Policy</a></span></div>
+    <div class="legal"><span>© <span id="yr"></span> Paleo Treasures</span><span><a href="/terms">Terms and Conditions</a><a href="/privacy">Privacy Policy</a></span></div>
   </div>
 </footer>
 
-<div class="compare" role="note">Redesign v3 · <a href="/v2.html">v2</a> · <a href="/v1.html">v1</a> · <a href="https://paleotreasures.com" target="_blank" rel="noopener">Live</a></div>
 
 <script>
 {
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const NAV=[
  {id:'megalodon',label:'Megalodon Teeth',items:[
-  ['meg-collector','Collector grade','Large, complete, top enamel. Numbered and certified.'],
-  ['meg-signature','Signature pieces','Display teeth, curated sets, framed mounts.'],
-  ['meg-everyday','Everyday and lots','Auctioned on our eBay store every few weeks.']]},
- {id:'merch',label:'Merchandise',items:[
-  ['merch-apparel','Apparel','Tees, hoodies and hats.'],
-  ['merch-display','Display and mounts','Stands, shadow boxes, riker cases.'],
-  ['merch-gifts','Gift sets','Ready-to-give boxes with a real tooth.']]},
+  ['meg-collector','Collector grade','Large, complete, top enamel. Numbered and certified.']]},
+ {id:'merch',label:'Apparel',items:[
+  ['merch-apparel','Apparel','Tees, hoodies and hats.']]},
  {id:'events',label:'Events',items:[
-  ['ev-drops','Upcoming drops','Numbered releases after each dive.'],
-  ['ev-shows','Shows and pop-ups','Fossil shows, dive shops, markets.'],
-  ['ev-past','Past events','Recaps and the best finds.']]}
+  ['ev-upcoming','Upcoming events','Cypress Gardens Fossil Fest, March 6–7.']]}
 ];
 const nl=document.getElementById('navlist');
 nl.innerHTML=NAV.map((g,i)=>`<li><button class="top" id="t${i}" aria-expanded="false" aria-controls="m${i}">${g.label}<i></i></button><ul class="menu" id="m${i}">${g.items.map(([h,t,s])=>`<li><a href="#${h}"><b>${t}</b><small>${s}</small></a></li>`).join('')}</ul></li>`).join('');
@@ -411,30 +403,16 @@ const MEG={
  'meg-collector':['Collector',[
   ['Megalodon, 5.9 in','Complete, sharp serrations, blue-grey enamel','Dive #41 · Black water river','$1,450','#7f8a99'],
   ['Megalodon, 5.4 in','Full root, gold-tan blade, natural','Dive #38 · Offshore ledge','$1,150','#b39b6a'],
-  ['Megalodon, 5.1 in','Glossy black enamel, crisp tip','Dive #36 · River bend','$980','#2b2d2a']]],
- 'meg-signature':['Signature',[
-  ['Mounted Megalodon, 4.2 in','On walnut base with engraved plate','Dive #33','$420','#8b8e85'],
-  ['Meg and Great White pair','Matched display set in riker case','Dives #29 and #31','$360','#a59a80'],
-  ['Shadow box, 3.8 in','Framed with dive log card','Dive #35','$295','#6f7466']]],
- 'meg-everyday':['Everyday',[
-  ['Megalodon, 3.1 in','Partial root, good serrations','Auctioned on eBay','From $65','#7c7a70'],
-  ['Mixed lot, 10 teeth','Meg, Snaggletooth and Great White','Auctioned on eBay','From $90','#9a8f74'],
-  ['Starter Meg, 2.4 in','Repaired tip, disclosed','Buy It Now on eBay','$45','#5f6358']]]
+  ['Megalodon, 5.1 in','Glossy black enamel, crisp tip','Dive #36 · River bend','$980','#2b2d2a']]]
 };
 const MER={
- 'merch-apparel':[['Logo tee','OD green, heavyweight cotton','$32'],['Expedition hoodie','Black, embroidered tooth mark','$64'],['Field cap','Grey, structured, curved bill','$28']],
- 'merch-display':[['Acrylic tooth stand','Fits teeth 2 to 7 inches','$18'],['Riker display case','Glass front, cotton fill','$34'],['Walnut mount kit','Base, pins and brass plate','$48']],
- 'merch-gifts':[['Diver starter box','Real Meg tooth, card and stand','$85'],['Young explorer kit','Three small teeth and ID guide','$39'],['Gift card','Any amount, emailed','From $25']]
+ 'merch-apparel':[['Logo tee','OD green, heavyweight cotton','$32'],['Expedition hoodie','Black, embroidered tooth mark','$64'],['Field cap','Grey, structured, curved bill','$28']]
 };
 const EV={
- 'ev-drops':[['Jan','10','Drop','Dive Drop No. 12','Collector and Signature teeth from the January dives. Website opens 7 pm ET.','Get notified'],['Feb','7','Drop','Dive Drop No. 13','Numbered release plus the Everyday eBay auction batch the same week.','Get notified']],
- 'ev-shows':[['Jan','24','Show','Regional fossil and gem show','See the Collector teeth in person and talk through how they were found.','Details'],['Feb','21','Pop-up','Dive shop pop-up','Tooth table, dive stories, and a live cleaning demo.','Details']],
- 'ev-past':[['Dec','6','Recap','Dive Drop No. 11','Best find: a 5.9 inch blue-grey Megalodon tooth.','Read recap']]
+ 'ev-upcoming':[['Mar','6–7','Show','Cypress Gardens Fossil Fest','10 a.m. to 3 p.m.<br><a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=3030+Cypress+Gardens+Road,+Moncks+Corner,+SC+29461" target="_blank" rel="noopener">3030 Cypress Gardens Road, Moncks Corner, SC 29461</a>']]
 };
 const ICON={
- 'merch-apparel':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".9" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/></svg>',
- 'merch-display':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".9" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15"/><path d="M9 7h6l-3 8z"/><path d="M2 21h20"/></svg>',
- 'merch-gifts':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".9" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8C10 4 6.5 4 7 6.5S12 8 12 8zm0 0c2-4 5.5-4 5-1.5S12 8 12 8z"/></svg>'
+ 'merch-apparel':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".9" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/></svg>'
 };
 const EBAY='https://www.ebay.com/usr/paleo_treasures';
 
@@ -456,11 +434,12 @@ function tabs(boxId,panelId,keys,labels,render){
  document.fonts&&document.fonts.ready.then(()=>place(btns.find(x=>x.getAttribute('aria-selected')==='true')));
  pick(keys[0]);keys.forEach(k=>pickers[k]=pick);
 }
-tabs('megtabs','meggrid',Object.keys(MEG),['Collector grade','Signature pieces','Everyday and lots'],k=>{const [tier,list]=MEG[k];
+tabs('megtabs','meggrid',Object.keys(MEG),['Collector grade'],k=>{const [tier,list]=MEG[k];
  return list.map(([n,d,dive,p,c])=>`<article class="card"><div class="pic"><span class="tag">${tier}</span><img src="assets/hero-tooth.webp" alt="" width="536" height="694" loading="lazy" decoding="async" style="filter:${TINT[c]} brightness(1.15) contrast(1.05) drop-shadow(0 18px 22px rgba(0,0,0,.6))"></div>
   <div class="body"><h3>${n}</h3><div class="d">${d}</div><div class="meta">${dive}</div><div class="row"><span class="price">${p}</span>${tier==='Everyday'?`<a class="btn ghost sm" href="${EBAY}">On eBay</a>`:'<a class="btn sm" href="#join">Reserve</a>'}</div></div></article>`).join('')});
-tabs('merchtabs','merchgrid',Object.keys(MER),['Apparel','Display and mounts','Gift sets'],k=>MER[k].map(([n,d,p])=>`<article class="card"><div class="pic">${ICON[k]}</div><div class="body"><h3>${n}</h3><div class="meta">${d}</div><div class="row"><span class="price">${p}</span><a class="btn ghost sm" href="#join">Notify me</a></div></div></article>`).join(''));
-tabs('evtabs','evlist',Object.keys(EV),['Upcoming drops','Shows and pop-ups','Past events'],k=>EV[k].map(([m,d,kind,t,s,b])=>`<article class="ev"><div class="date"><b>${d}</b><span>${m}</span></div><div><span class="kind">${kind}</span><h3>${t}</h3><p>${s}</p></div><a class="btn ghost sm" href="#join">${b}</a></article>`).join(''));
+tabs('merchtabs','merchgrid',Object.keys(MER),['Apparel'],k=>MER[k].map(([n,d,p])=>`<article class="card"><div class="pic">${ICON[k]}</div><div class="body"><h3>${n}</h3><div class="meta">${d}</div><div class="row"><span class="price">${p}</span><a class="btn ghost sm" href="#join">Notify me</a></div></div></article>`).join(''));
+tabs('evtabs','evlist',Object.keys(EV),['Upcoming events'],k=>EV[k].map(([m,d,kind,t,s,b])=>`<article class="ev"><div class="date"><b>${d}</b><span>${m}</span></div><div><span class="kind">${kind}</span><h3>${t}</h3>${s?`<p>${s}</p>`:''}</div>${b?`<a class="btn ghost sm" href="#join">${b}</a>`:''}</article>`).join(''));
+if(Object.keys(EV).length<2){document.getElementById('evtabs').hidden=true;const l=document.getElementById('evlist');l.removeAttribute('role');l.removeAttribute('aria-labelledby');l.removeAttribute('tabindex')}
 
 document.getElementById('fgrid').insertAdjacentHTML('beforeend',NAV.map(g=>`<div><h4>${g.label}</h4><ul>${g.items.map(([h,t])=>`<li><a href="#${h}">${t}</a></li>`).join('')}</ul></div>`).join(''));
 document.getElementById('yr').textContent=new Date().getFullYear();
