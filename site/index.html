@@ -183,6 +183,7 @@ nav li{position:relative}
 .kind{display:block;font:600 10px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--g1);margin-bottom:8px}
 .ev h3{font-size:28px}
 .ev p{color:var(--g2);font-size:15px;margin-top:6px;max-width:62ch}
+.ev .addr{color:inherit;text-decoration:underline;text-decoration-color:rgba(185,194,127,.5);text-underline-offset:3px}.ev .addr:hover{color:var(--olive)}
 @media(max-width:680px){.ev{grid-template-columns:72px minmax(0,1fr);gap:20px}.ev .btn{grid-column:1/-1;justify-self:start}.date b{font-size:42px}.ev h3{font-size:24px}}
 
 /* Story */
@@ -408,7 +409,7 @@ const MER={
  'merch-apparel':[['Logo tee','OD green, heavyweight cotton','$32'],['Expedition hoodie','Black, embroidered tooth mark','$64'],['Field cap','Grey, structured, curved bill','$28']]
 };
 const EV={
- 'ev-upcoming':[['Mar','6–7','Show','Cypress Gardens Fossil Fest']]
+ 'ev-upcoming':[['Mar','6–7','Show','Cypress Gardens Fossil Fest','10 a.m. to 3 p.m.<br><a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=3030+Cypress+Gardens+Road,+Moncks+Corner,+SC+29461" target="_blank" rel="noopener">3030 Cypress Gardens Road, Moncks Corner, SC 29461</a>']]
 };
 const ICON={
  'merch-apparel':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".9" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/></svg>'
