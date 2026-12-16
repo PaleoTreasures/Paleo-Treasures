@@ -276,7 +276,7 @@ footer a:hover{color:var(--g3)}
       <h1 class="brand" id="brand">Paleo Treasures</h1>
       <p class="slogan"><span>Where Primitive Meets Prestige</span></p>
       <p class="lede"><a href="/terms#5-authenticity-guarantee">100% guaranteed authentic</a> fossil Megalodon teeth found by hand. Every piece tells a story, now it's your turn to become a part of that story.</p>
-      <div class="cta"><a class="btn" href="#meg-collector">Shop Megalodon teeth</a><a class="btn ghost" href="#ev-drops">See the next drop</a></div>
+      <div class="cta"><a class="btn" href="#meg-collector">Shop Megalodon teeth</a><a class="btn ghost" href="#ev-upcoming">See the next drop</a></div>
     </div>
     <div class="stage" id="stage" aria-hidden="true">
       <img class="base" src="assets/hero-tooth.webp" alt="" width="536" height="694" fetchpriority="high">
@@ -326,11 +326,10 @@ footer a:hover{color:var(--g3)}
   <div class="wrap">
     <div class="head rv">
       <div><h2>Events</h2></div>
-      <p>Numbered drops after every dive, plus fossil shows and pop-ups where you can see the teeth in person.</p>
+      <p>Come check us out in person for exclusive offers and browse a wide selection of pieces from the Lowcountry and beyond.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Events" id="evtabs"></div>
     <div class="evs panel" id="evlist" role="tabpanel" tabindex="0"></div>
-    <p class="note" style="margin-top:16px">Sample events and dates for layout. Replace with your real schedule.</p>
   </div>
 </section>
 
@@ -377,9 +376,7 @@ const NAV=[
  {id:'merch',label:'Apparel',items:[
   ['merch-apparel','Apparel','Tees, hoodies and hats.']]},
  {id:'events',label:'Events',items:[
-  ['ev-drops','Upcoming drops','Numbered releases after each dive.'],
-  ['ev-shows','Shows and pop-ups','Fossil shows, dive shops, markets.'],
-  ['ev-past','Past events','Recaps and the best finds.']]}
+  ['ev-upcoming','Upcoming events','Cypress Gardens Fossil Fest, March 6–7.']]}
 ];
 const nl=document.getElementById('navlist');
 nl.innerHTML=NAV.map((g,i)=>`<li><button class="top" id="t${i}" aria-expanded="false" aria-controls="m${i}">${g.label}<i></i></button><ul class="menu" id="m${i}">${g.items.map(([h,t,s])=>`<li><a href="#${h}"><b>${t}</b><small>${s}</small></a></li>`).join('')}</ul></li>`).join('');
@@ -411,9 +408,7 @@ const MER={
  'merch-apparel':[['Logo tee','OD green, heavyweight cotton','$32'],['Expedition hoodie','Black, embroidered tooth mark','$64'],['Field cap','Grey, structured, curved bill','$28']]
 };
 const EV={
- 'ev-drops':[['Jan','10','Drop','Dive Drop No. 12','Collector grade teeth from the January dives. Website opens 7 pm ET.','Get notified'],['Feb','7','Drop','Dive Drop No. 13','Numbered release plus the Everyday eBay auction batch the same week.','Get notified']],
- 'ev-shows':[['Jan','24','Show','Regional fossil and gem show','See the Collector teeth in person and talk through how they were found.','Details'],['Feb','21','Pop-up','Dive shop pop-up','Tooth table, dive stories, and a live cleaning demo.','Details']],
- 'ev-past':[['Dec','6','Recap','Dive Drop No. 11','Best find: a 5.9 inch blue-grey Megalodon tooth.','Read recap']]
+ 'ev-upcoming':[['Mar','6–7','Show','Cypress Gardens Fossil Fest']]
 };
 const ICON={
  'merch-apparel':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".9" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/></svg>'
@@ -442,7 +437,8 @@ tabs('megtabs','meggrid',Object.keys(MEG),['Collector grade'],k=>{const [tier,li
  return list.map(([n,d,dive,p,c])=>`<article class="card"><div class="pic"><span class="tag">${tier}</span><img src="assets/hero-tooth.webp" alt="" width="536" height="694" loading="lazy" decoding="async" style="filter:${TINT[c]} brightness(1.15) contrast(1.05) drop-shadow(0 18px 22px rgba(0,0,0,.6))"></div>
   <div class="body"><h3>${n}</h3><div class="d">${d}</div><div class="meta">${dive}</div><div class="row"><span class="price">${p}</span>${tier==='Everyday'?`<a class="btn ghost sm" href="${EBAY}">On eBay</a>`:'<a class="btn sm" href="#join">Reserve</a>'}</div></div></article>`).join('')});
 tabs('merchtabs','merchgrid',Object.keys(MER),['Apparel'],k=>MER[k].map(([n,d,p])=>`<article class="card"><div class="pic">${ICON[k]}</div><div class="body"><h3>${n}</h3><div class="meta">${d}</div><div class="row"><span class="price">${p}</span><a class="btn ghost sm" href="#join">Notify me</a></div></div></article>`).join(''));
-tabs('evtabs','evlist',Object.keys(EV),['Upcoming drops','Shows and pop-ups','Past events'],k=>EV[k].map(([m,d,kind,t,s,b])=>`<article class="ev"><div class="date"><b>${d}</b><span>${m}</span></div><div><span class="kind">${kind}</span><h3>${t}</h3><p>${s}</p></div><a class="btn ghost sm" href="#join">${b}</a></article>`).join(''));
+tabs('evtabs','evlist',Object.keys(EV),['Upcoming events'],k=>EV[k].map(([m,d,kind,t,s,b])=>`<article class="ev"><div class="date"><b>${d}</b><span>${m}</span></div><div><span class="kind">${kind}</span><h3>${t}</h3>${s?`<p>${s}</p>`:''}</div>${b?`<a class="btn ghost sm" href="#join">${b}</a>`:''}</article>`).join(''));
+if(Object.keys(EV).length<2){document.getElementById('evtabs').hidden=true;const l=document.getElementById('evlist');l.removeAttribute('role');l.removeAttribute('aria-labelledby');l.removeAttribute('tabindex')}
 
 document.getElementById('fgrid').insertAdjacentHTML('beforeend',NAV.map(g=>`<div><h4>${g.label}</h4><ul>${g.items.map(([h,t])=>`<li><a href="#${h}">${t}</a></li>`).join('')}</ul></div>`).join(''));
 document.getElementById('yr').textContent=new Date().getFullYear();
