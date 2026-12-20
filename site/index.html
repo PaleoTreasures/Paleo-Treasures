@@ -225,7 +225,7 @@ input[aria-invalid=true]{border-color:#f87171}
 
 /* Footer */
 footer{background:#060705;padding-block:64px 28px;color:var(--g1);font-size:14px}
-.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:var(--gut)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:var(--gut)}
 .fbrand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .fbrand img{width:34px;height:44px}
 .fbrand .wordmark{font-size:26px;display:block}
@@ -235,6 +235,8 @@ footer h4{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 footer ul a{display:inline-flex;min-height:34px;align-items:center;text-decoration:none;transition:color .2s}
 footer a:hover{color:var(--g3)}
+.fgrid a[href^="mailto"]{overflow-wrap:anywhere}
+.contact-line{margin-top:18px;font-size:15px;color:var(--g2)}.contact-line a{color:inherit;word-break:break-all}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);font-size:13px}
 .legal a{text-decoration:none;margin-left:20px}
 @media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}.legal a{margin:0 20px 0 0}}
@@ -350,6 +352,7 @@ footer a:hover{color:var(--g3)}
         <button class="btn" type="submit">Sign me up</button>
         <p id="msg" role="status" aria-live="polite"></p>
       </form>
+      <p class="contact-line">Questions about a piece or an order? Email <a href="mailto:support@paleotreasures.com">support@paleotreasures.com</a></p>
     </div>
     <div class="ebay rv">
       <h3>Discover more on eBay</h3>
@@ -437,12 +440,13 @@ function tabs(boxId,panelId,keys,labels,render){
 }
 tabs('megtabs','meggrid',Object.keys(MEG),['Collector grade'],k=>{const [tier,list]=MEG[k];
  return list.map(([n,d,dive,p,c])=>`<article class="card"><div class="pic"><span class="tag">${tier}</span><img src="assets/hero-tooth.webp" alt="" width="536" height="694" loading="lazy" decoding="async" style="filter:${TINT[c]} brightness(1.15) contrast(1.05) drop-shadow(0 18px 22px rgba(0,0,0,.6))"></div>
-  <div class="body"><h3>${n}</h3><div class="d">${d}</div><div class="meta">${dive}</div><div class="row"><span class="price">${p}</span>${tier==='Everyday'?`<a class="btn ghost sm" href="${EBAY}">On eBay</a>`:'<a class="btn sm" href="#join">Reserve</a>'}</div></div></article>`).join('')});
+  <div class="body"><h3>${n}</h3><div class="d">${d}</div><div class="meta">${dive}</div><div class="row"><span class="price">${p}</span>${tier==='Everyday'?`<a class="btn ghost sm" href="${EBAY}">On eBay</a>`:`<a class="btn sm" href="mailto:support@paleotreasures.com?subject=${encodeURIComponent('Reserve: '+n)}">Reserve</a>`}</div></div></article>`).join('')});
 tabs('merchtabs','merchgrid',Object.keys(MER),['Apparel'],k=>MER[k].map(([n,d,p])=>`<article class="card"><div class="pic">${ICON[k]}</div><div class="body"><h3>${n}</h3><div class="meta">${d}</div><div class="row"><span class="price">${p}</span><a class="btn ghost sm" href="#join">Notify me</a></div></div></article>`).join(''));
 tabs('evtabs','evlist',Object.keys(EV),['Upcoming events'],k=>EV[k].map(([m,d,kind,t,s,b])=>`<article class="ev"><div class="date"><b>${d}</b><span>${m}</span></div><div><span class="kind">${kind}</span><h3>${t}</h3>${s?`<p>${s}</p>`:''}</div>${b?`<a class="btn ghost sm" href="#join">${b}</a>`:''}</article>`).join(''));
 if(Object.keys(EV).length<2){document.getElementById('evtabs').hidden=true;const l=document.getElementById('evlist');l.removeAttribute('role');l.removeAttribute('aria-labelledby');l.removeAttribute('tabindex')}
 
 document.getElementById('fgrid').insertAdjacentHTML('beforeend',NAV.map(g=>`<div><h4>${g.items.length?g.label:`<a href="#${g.id}">${g.label}</a>`}</h4><ul>${g.items.map(([h,t])=>`<li><a href="#${h}">${t}</a></li>`).join('')}</ul></div>`).join(''));
+document.getElementById('fgrid').insertAdjacentHTML('beforeend','<div><h4>Contact</h4><ul><li><a href="mailto:support@paleotreasures.com">support@paleotreasures.com</a></li></ul></div>');
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 // fit the brand name on one line, as large as its column allows (Phosphate is wide)
