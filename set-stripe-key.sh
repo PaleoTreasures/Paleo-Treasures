@@ -18,7 +18,7 @@ if [[ "$K" != rk_live_* && "$K" != sk_live_* ]]; then
   echo "STOP: that is not a live secret key (it must start with rk_live_ or sk_live_). Nothing saved."; unset K; exit 1
 fi
 
-R=$(curl -s https://api.stripe.com/v1/checkout/sessions?limit=1 -u "$K:")
+R=$(curl -s "https://api.stripe.com/v1/checkout/sessions?limit=1" -u "$K:")
 if ! print -r -- "$R" | grep -q '"object": "list"'; then
   echo "STOP: Stripe rejected this key. Nothing saved."; print -r -- "$R" | grep '"message"'; unset K R; exit 1
 fi
