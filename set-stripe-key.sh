@@ -4,6 +4,7 @@
 # written to disk or shown. Usage: ./set-stripe-key.sh
 set -u
 cd "${0:A:h}"
+export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
 
 [[ -z "${CLOUDFLARE_API_TOKEN:-}" ]] && export CLOUDFLARE_API_TOKEN="$(security find-generic-password -s cloudflare-api-token -w 2>/dev/null)"
 [[ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]] && export CLOUDFLARE_ACCOUNT_ID=688d5f8b5c78997a1eec3ebb55e93fd6
