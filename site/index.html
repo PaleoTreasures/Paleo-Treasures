@@ -259,6 +259,9 @@ input[aria-invalid=true]{border-color:#f87171}
 .cart-more:hover{border-color:var(--olive);color:var(--olive-hi)}
 .cart-msg{margin:10px 0 0;color:#f2b8b8;font-size:13px;min-height:1em}
 .cart-fine{margin:6px 0 0;color:var(--g1);font-size:12px}
+.cart-pay{flex:1;overflow:auto;padding:12px 24px 24px}
+.cart-pay .cart-more{margin:0 0 12px}
+#checkout-form{background:#fff;border-radius:8px;padding:16px}
 .buy{display:flex;gap:8px;align-items:center}
 .buy select{min-height:44px;padding:0 10px;background:var(--blk);border:1px solid var(--line2);color:var(--g3);border-radius:2px;font:14px var(--sans)}
 .btn.sm.incart{background:transparent;border-color:var(--olive);color:var(--olive-hi)}
@@ -304,6 +307,7 @@ footer a:hover{color:var(--g3)}
 }
 
 </style>
+<script src="https://js.stripe.com/dahlia/stripe.js"></script>
 </head>
 <body>
 
@@ -422,6 +426,7 @@ footer a:hover{color:var(--g3)}
 <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="carttitle" hidden>
   <div class="cart-head"><h2 id="carttitle">Your cart</h2><button class="cart-x" id="cartclose" type="button" aria-label="Close cart">&times;</button></div>
   <div class="cart-body" id="cartbody"></div>
+  <div class="cart-pay" id="cartpay" hidden><button class="cart-more" id="cartback" type="button">&larr; Back to cart</button><div id="checkout-form"></div></div>
   <div class="cart-foot" id="cartfoot">
     <div class="cart-sum"><span>Subtotal</span><b id="cartsub">$0</b></div>
     <p class="cart-ship" id="cartship"></p>
@@ -555,12 +560,26 @@ tabs('evtabs','evlist',Object.keys(EV),['Upcoming events'],k=>EV[k].map(([m,d,ki
   if(!a)return;const p=PRODUCTS.find(x=>x.id===a.dataset.add);if(!p)return;
   let size='';if(p.sizes?.length){const sel=document.getElementById('sz-'+p.id);size=sel?.value||'';if(!size){sel?.focus();toast('Please choose a size first.');return}}
   CART.add(p.id,size);draw();repaint();btn.classList.remove('bump');void btn.offsetWidth;btn.classList.add('bump');toast(`${p.name}${size?' ('+size+')':''} added to cart`)});
+ // ---- Stripe embedded payment form (Checkout Session, ui_mode "form") ----
+ const appearance={theme:'stripe',labels:'auto',inputs:'spaced',variables:{borderRadius:'4px',colorBackground:'#ffffff',colorDanger:'#df1b41',colorPrimary:'#0570de',colorSuccess:'#00c853',colorText:'#30313d',fontFamily:'default',fontSizeBase:'16px',spacingUnit:'4px'}};
+ let payForm=null;
+ const unpay=()=>{try{payForm&&payForm.unmount&&payForm.unmount()}catch(e){}payForm=null;$('checkout-form').innerHTML='';$('cartpay').hidden=true;body.hidden=false;$('cartfoot').hidden=false;go.disabled=!CART.list.length;go.textContent='Checkout'};
+ const pay=async d=>{if(!window.Stripe||!d.publishable_key)return false;
+  try{const stripe=Stripe(d.publishable_key);
+   const checkout=stripe.initCheckoutFormSdk({clientSecret:Promise.resolve(d.client_secret),appearance});
+   body.hidden=true;$('cartfoot').hidden=true;$('cartpay').hidden=false;
+   payForm=checkout.createForm({layout:'expanded'});payForm.mount('#checkout-form');$('cartback').focus();
+   const res=await checkout.loadActions();
+   if(res.type==='success'){payForm.on('confirm',async event=>{try{await res.actions.confirm({formConfirmEvent:event})}catch(error){console.error('Payment confirmation error:',error)}})}
+   return true}
+  catch(e){console.error(e);unpay();return false}};
+ $('cartback').addEventListener('click',()=>{unpay();go.focus()});
  go.addEventListener('click',async()=>{msg.textContent='';go.disabled=true;go.textContent='Opening secure checkout…';
   try{const r=await fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:CART.list})});
    let d={};try{d=await r.json()}catch(e){}
-   if(r.ok&&d.url){location.href=d.url;return}
+   if(r.ok&&d.client_secret){if(await pay(d))return;msg.textContent='Checkout could not load. Please try again or email support@paleotreasures.com.'}else{
    if(d.sold){d.sold.forEach(id=>SOLD.add(id));CART.prune();repaint();draw()}
-   msg.textContent=d.error||'Checkout is not available right now. Please email support@paleotreasures.com.'}
+   msg.textContent=d.error||'Checkout is not available right now. Please email support@paleotreasures.com.'}}
   catch(e){msg.textContent='Could not reach checkout. Check your connection and try again.'}
   go.disabled=!CART.list.length;go.textContent='Checkout'});
  draw();

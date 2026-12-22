@@ -45,10 +45,14 @@ export async function onRequestPost({ request, env }) {
   const ids = [...uniques].join(',');
 
   const params = {
+    ui_mode: 'form',
+    integration_identifier: 'custom_embedded_web_0002',
     mode: 'payment',
-    success_url: `${origin}/thanks?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${origin}/?cart=open`,
+    return_url: `${origin}/thanks?session_id={CHECKOUT_SESSION_ID}`,
     billing_address_collection: 'auto',
+    phone_number_collection: { enabled: false },
+    automatic_tax: { enabled: false },
+    submit_type: 'auto',
     shipping_address_collection: { allowed_countries: { 0: 'US' } },
     shipping_options: {
       0: {
@@ -79,7 +83,7 @@ export async function onRequestPost({ request, env }) {
 
   try {
     const s = await stripe(env, 'POST', 'checkout/sessions', params);
-    return json({ url: s.url });
+    return json({ client_secret: s.client_secret, publishable_key: env.STRIPE_PUBLISHABLE_KEY || '' });
   } catch (e) {
     return json({ error: 'Checkout could not start. Please try again or email support@paleotreasures.com.' }, 502);
   }
