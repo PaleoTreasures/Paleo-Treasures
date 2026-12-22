@@ -44,11 +44,16 @@ export async function onRequestPost({ request, env }) {
   const origin = new URL(request.url).origin;
   const ids = [...uniques].join(',');
 
+  // Default: Stripe's payment form embedded in the cart. Fallback (body.hosted):
+  // Stripe's own hosted checkout page, used when the embedded form can't load.
+  const hosted = body.hosted === true;
+  const thanks = `${origin}/thanks?session_id={CHECKOUT_SESSION_ID}`;
   const params = {
-    ui_mode: 'form',
-    integration_identifier: 'custom_embedded_web_0002',
+    ...(hosted
+      ? { success_url: thanks, cancel_url: `${origin}/?cart=open`,
+          custom_text: { submit: { message: 'All sales final. By paying you agree to our Terms at paleotreasures.com/terms.' } } }
+      : { ui_mode: 'form', integration_identifier: 'custom_embedded_web_0002', return_url: thanks }),
     mode: 'payment',
-    return_url: `${origin}/thanks?session_id={CHECKOUT_SESSION_ID}`,
     billing_address_collection: 'auto',
     phone_number_collection: { enabled: false },
     automatic_tax: { enabled: false },
@@ -82,6 +87,7 @@ export async function onRequestPost({ request, env }) {
 
   try {
     const s = await stripe(env, 'POST', 'checkout/sessions', params);
+    if (hosted) return json({ url: s.url });
     return json({ client_secret: s.client_secret, publishable_key: env.STRIPE_PUBLISHABLE_KEY || '' });
   } catch (e) {
     return json({ error: 'Checkout could not start. Please try again or email support@paleotreasures.com.' }, 502);

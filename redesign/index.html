@@ -307,7 +307,7 @@ footer a:hover{color:var(--g3)}
 }
 
 </style>
-<script src="https://js.stripe.com/dahlia/stripe.js"></script>
+<script src="https://js.stripe.com/dahlia/stripe.js" async></script>
 </head>
 <body>
 
@@ -574,13 +574,24 @@ tabs('evtabs','evlist',Object.keys(EV),['Upcoming events'],k=>EV[k].map(([m,d,ki
    return true}
   catch(e){console.error(e);unpay();return false}};
  $('cartback').addEventListener('click',()=>{unpay();go.focus()});
- go.addEventListener('click',async()=>{msg.textContent='';go.disabled=true;go.textContent='Opening secure checkout…';
-  try{const r=await fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:CART.list})});
+ // Weak-connection hardening: each request has a 20 s limit and one automatic retry;
+ // if Stripe's embedded form can't load, fall back to Stripe's hosted checkout page.
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const post=async extra=>{for(let i=0;;i++){try{
+   const r=await fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:CART.list,...extra}),signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined});
    let d={};try{d=await r.json()}catch(e){}
-   if(r.ok&&d.client_secret){if(await pay(d))return;msg.textContent='Checkout could not load. Please try again or email support@paleotreasures.com.'}else{
+   if(i===0&&(r.status===502||r.status===504||r.status===520)){await sleep(1200);continue}
+   return{r,d}}catch(e){if(i)throw e;await sleep(1200)}}};
+ const waitStripe=async()=>{for(let i=0;i<30&&!window.Stripe;i++)await sleep(200);return !!window.Stripe};
+ const hostedGo=async()=>{try{const{r,d}=await post({hosted:true});if(r.ok&&d.url){go.textContent='Redirecting to Stripe…';location.href=d.url;return true}}catch(e){}return false};
+ go.addEventListener('click',async()=>{msg.textContent='';go.disabled=true;go.textContent='Opening secure checkout…';
+  try{
+   if(!(await waitStripe())){if(await hostedGo())return;throw new Error('offline')}
+   const{r,d}=await post({});
+   if(r.ok&&d.client_secret){if(await pay(d))return;if(await hostedGo())return;msg.textContent='Checkout could not load. Please try again or email support@paleotreasures.com.'}else{
    if(d.sold){d.sold.forEach(id=>SOLD.add(id));CART.prune();repaint();draw()}
    msg.textContent=d.error||'Checkout is not available right now. Please email support@paleotreasures.com.'}}
-  catch(e){msg.textContent='Could not reach checkout. Check your connection and try again.'}
+  catch(e){msg.textContent='Could not reach checkout. Your cart is saved. Check your connection and try again.'}
   go.disabled=!CART.list.length;go.textContent='Checkout'});
  draw();
  (async()=>{try{const r=await fetch('/products.json',{cache:'no-cache'});const c=await r.json();PRODUCTS=(c.products||[]).filter(p=>!p.hidden);SHIP=c.shipping||SHIP}catch(e){}

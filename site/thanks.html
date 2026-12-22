@@ -23,12 +23,24 @@ a{color:var(--g3)}
 <body>
 <main class="box">
   <img src="/assets/logo.png" alt="Paleo Treasures">
-  <span class="k">Order confirmed</span>
-  <h1>Thank you for your order</h1>
-  <p>Your payment went through. A receipt is on its way to your email.</p>
-  <p>We ship within 5 business days. Questions? Contact us at <a href="mailto:support@paleotreasures.com">support@paleotreasures.com</a>.</p>
-  <a class="btn" href="/">Back to Paleo Treasures</a>
+  <span class="k" id="k">Checking your order</span>
+  <h1 id="h">One moment…</h1>
+  <p id="p1">Confirming your payment with Stripe.</p>
+  <p>Questions? Contact us at <a href="mailto:support@paleotreasures.com">support@paleotreasures.com</a>.</p>
+  <a class="btn" id="b" href="/">Back to Paleo Treasures</a>
 </main>
-<script>try{localStorage.removeItem('pt_cart')}catch(e){}</script>
+<script>
+(async()=>{
+ const $=id=>document.getElementById(id);
+ const show=(k,h,p,btn,href)=>{$('k').textContent=k;$('h').textContent=h;$('p1').textContent=p;if(btn){$('b').textContent=btn;$('b').href=href}};
+ const id=new URLSearchParams(location.search).get('session_id');
+ let d=null;
+ for(let i=0;i<3&&!d;i++){try{const r=await fetch('/api/order?session_id='+encodeURIComponent(id||''),{cache:'no-store'});if(r.status<500)d=await r.json()}catch(e){}if(!d)await new Promise(r=>setTimeout(r,1500*(i+1)))}
+ if(d&&d.paid){show('Order confirmed','Thank you for your order','Your payment went through. A receipt is on its way to your email. We ship within 5 business days.');try{localStorage.removeItem('pt_cart')}catch(e){}}
+ else if(d&&d.processing){show('Payment processing','Thank you for your order','Your payment is still being processed. You will get an email from Stripe as soon as it clears, and we ship after that.');try{localStorage.removeItem('pt_cart')}catch(e){}}
+ else if(d){show('Payment not completed','Your order was not placed','No charge was made. Your cart is saved, so you can try again or use a different payment method.','Return to cart','/?cart=open')}
+ else{show('Connection problem','We could not confirm your order','Your connection may be weak. If your payment went through, a receipt from Stripe will arrive by email. If not, your cart is saved so you can try again.','Return to cart','/?cart=open')}
+})();
+</script>
 </body>
 </html>
