@@ -24,3 +24,12 @@ paleotreasures.net and .org (plus www) 301-redirect to paleotreasures.com via Cl
 
 ## Design
 Use the `ui-ux-pro-max` skill for front-end design work. Keep the existing brand: "Where Primitive Meets Prestige."
+
+## Products and checkout (standing rule)
+- Everything for sale lives in `site/products.json`. It is the ONLY place to add, edit, price, hide or remove a listing. Never hard-code a product, price or buy link in `index.html`.
+- Any item added to `products.json` automatically gets an "Add to cart" button, goes in the cart, and checks out through Stripe. No per-item Stripe setup, Payment Link or button embedding is needed.
+- Fields: `id` (unique, never reuse), `section` (`megalodon` or `apparel`), `name`, `desc`, `price` in cents, optional `meta`, `tier`, `tint`, `image`, `sizes` (apparel), `unique: true` for one-of-a-kind pieces (qty 1, marked Sold automatically after payment), `hidden: true` to take it off the site.
+- Checkout runs in Cloudflare Pages Functions (`functions/api/checkout.js`, `functions/api/sold.js`, helpers in `lib/store.js`). Prices and shipping are always read server-side from `products.json`.
+- Shipping: free over `shipping.free_over` (cents); otherwise `shipping.flat_rate`. US only.
+- Stripe secret key is the Cloudflare Pages secret `STRIPE_SECRET_KEY`. Never put it in the repo.
+- Because of Functions, deploys must use `./deploy.sh` (wrangler). Dashboard drag-and-drop uploads do NOT include Functions and would break checkout.

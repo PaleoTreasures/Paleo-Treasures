@@ -1,0 +1,18 @@
+{
+  "_readme": "Single source of truth for everything for sale. Add an item here and it appears on the site with a working Add to cart button and Stripe checkout. Prices are in cents (14500 = $145.00). unique:true = one-of-a-kind (qty 1, auto-marked Sold after purchase). sizes: optional list for apparel. hidden:true removes an item from the site without deleting it.",
+  "currency": "usd",
+  "shipping": {
+    "free_over": 10000,
+    "flat_rate": 895,
+    "flat_label": "Standard shipping",
+    "_note": "flat_rate is a PLACEHOLDER until Grant sets the fee for orders of $100 or less."
+  },
+  "products": [
+    {"id": "meg-59-dive41", "section": "megalodon", "tier": "Collector", "name": "Megalodon, 5.9 in", "desc": "Complete, sharp serrations, blue-grey enamel", "meta": "Dive #41 · Black water river", "price": 145000, "unique": true, "tint": "#7f8a99"},
+    {"id": "meg-54-dive38", "section": "megalodon", "tier": "Collector", "name": "Megalodon, 5.4 in", "desc": "Full root, gold-tan blade, natural", "meta": "Dive #38 · Offshore ledge", "price": 115000, "unique": true, "tint": "#b39b6a"},
+    {"id": "meg-51-dive36", "section": "megalodon", "tier": "Collector", "name": "Megalodon, 5.1 in", "desc": "Glossy black enamel, crisp tip", "meta": "Dive #36 · River bend", "price": 98000, "unique": true, "tint": "#2b2d2a"},
+    {"id": "tee-logo", "section": "apparel", "name": "Logo tee", "desc": "OD green, heavyweight cotton", "price": 3200, "sizes": ["S", "M", "L", "XL", "XXL"]},
+    {"id": "hoodie-expedition", "section": "apparel", "name": "Expedition hoodie", "desc": "Black, embroidered tooth mark", "price": 6400, "sizes": ["S", "M", "L", "XL", "XXL"]},
+    {"id": "cap-field", "section": "apparel", "name": "Field cap", "desc": "Grey, structured, curved bill", "price": 2800}
+  ]
+}
