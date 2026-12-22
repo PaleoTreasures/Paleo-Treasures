@@ -223,6 +223,54 @@ input[aria-invalid=true]{border-color:#f87171}
 .ebay .btn:hover{background:#000}
 @media(max-width:860px){.join .wrap{grid-template-columns:1fr}}
 
+/* Cart */
+.cartbtn{position:relative;flex:none;width:48px;height:48px;display:grid;place-items:center;background:none;border:1px solid var(--line2);border-radius:2px;color:var(--g3);cursor:pointer;transition:border-color .25s,color .25s}
+.cartbtn:hover{border-color:var(--olive);color:var(--olive-hi)}
+.cartbtn svg{width:22px;height:22px}
+.cartbtn .count{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--olive);color:#10120d;font:700 11px/20px var(--sans);text-align:center}
+.cartbtn.bump{animation:bump .45s var(--ease)}
+@keyframes bump{40%{transform:scale(1.15)}}
+.cart[hidden],.scrim[hidden]{display:none}
+.scrim{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
+.cart{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(420px,100%);display:flex;flex-direction:column;background:var(--blk2);border-left:1px solid var(--line2);box-shadow:-30px 0 60px rgba(0,0,0,.5);transform:translateX(0);transition:transform .35s var(--ease)}
+.cart.closing{transform:translateX(100%)}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.cart-head h2{margin:0;font:500 26px var(--serif);color:#fff}
+.cart-x{width:44px;height:44px;background:none;border:1px solid var(--line2);color:var(--g3);font-size:26px;line-height:1;cursor:pointer;border-radius:2px}
+.cart-body{flex:1;overflow:auto;padding:8px 24px}
+.cart-empty{color:var(--g1);padding:28px 0}
+.ci{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ci h3{margin:0;font:500 17px var(--serif);color:#fff}
+.ci .sub{color:var(--g1);font-size:13px}
+.ci .amt{color:#fff;font:500 17px var(--serif);text-align:right}
+.ci .ctl{grid-column:1/-1;display:flex;align-items:center;gap:10px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:2px}
+.qty button{width:36px;height:36px;background:none;border:0;color:var(--g3);font-size:18px;cursor:pointer}
+.qty span{min-width:28px;text-align:center;font-size:14px}
+.ci .rm{margin-left:auto;background:none;border:0;color:var(--g1);font-size:13px;text-decoration:underline;cursor:pointer;min-height:36px}
+.ci .rm:hover{color:var(--g3)}
+.cart-foot{padding:20px 24px 24px;border-top:1px solid var(--line);background:var(--blk)}
+.cart-sum{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+.cart-sum b{font:500 26px var(--serif);color:#fff}
+.cart-ship{margin:6px 0 16px;color:var(--olive);font-size:13px;min-height:1em}
+.cart-go{width:100%}
+.cart-go[disabled]{opacity:.5;cursor:not-allowed}
+.cart-more{width:100%;margin-top:10px;min-height:44px;background:none;border:1px solid var(--line2);color:var(--g3);font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border-radius:2px}
+.cart-more:hover{border-color:var(--olive);color:var(--olive-hi)}
+.cart-msg{margin:10px 0 0;color:#f2b8b8;font-size:13px;min-height:1em}
+.cart-fine{margin:6px 0 0;color:var(--g1);font-size:12px}
+.cart-pay{flex:1;overflow:auto;padding:12px 24px 24px}
+.cart-pay .cart-more{margin:0 0 12px}
+#checkout-form{background:#fff;border-radius:8px;padding:16px}
+.buy{display:flex;gap:8px;align-items:center}
+.buy select{min-height:44px;padding:0 10px;background:var(--blk);border:1px solid var(--line2);color:var(--g3);border-radius:2px;font:14px var(--sans)}
+.btn.sm.incart{background:transparent;border-color:var(--olive);color:var(--olive-hi)}
+.btn.sm.sold,.btn.sm[disabled]{background:transparent;border-color:var(--line2);color:var(--g1);cursor:not-allowed}
+.card.is-sold .pic img{filter:grayscale(1) brightness(.6)!important}
+.toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translate(-50%,20px);opacity:0;background:var(--od);border:1px solid var(--od2);color:#fff;padding:12px 18px;border-radius:2px;font-size:14px;transition:opacity .3s,transform .3s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:960px){.bar .cartbtn{margin-left:auto}}
+
 /* Footer */
 footer{background:#060705;padding-block:64px 28px;color:var(--g1);font-size:14px}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:var(--gut)}
@@ -235,6 +283,8 @@ footer h4{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 footer ul a{display:inline-flex;min-height:34px;align-items:center;text-decoration:none;transition:color .2s}
 footer a:hover{color:var(--g3)}
+.fmail{display:inline-block;font-size:14px;text-decoration:none;color:var(--g2)}.fmail:hover{color:var(--g3)}
+.contact-line{margin-top:18px;font-size:15px;color:var(--g2)}.contact-line a{color:inherit;word-break:break-all}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);font-size:13px}
 .legal a{text-decoration:none;margin-left:20px}
 @media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}.legal a{margin:0 20px 0 0}}
@@ -257,6 +307,7 @@ footer a:hover{color:var(--g3)}
 }
 
 </style>
+<script src="https://js.stripe.com/dahlia/stripe.js"></script>
 </head>
 <body>
 
@@ -269,6 +320,7 @@ footer a:hover{color:var(--g3)}
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     <nav id="nav" aria-label="Main"><ul id="navlist"></ul></nav>
     <a class="btn sm hdr-cta" href="#join">Join the network</a>
+    <button class="cartbtn" id="cartbtn" type="button" aria-controls="cart" aria-expanded="false" aria-label="Cart, 0 items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17.5" cy="20" r="1.2"/></svg><span class="count" id="cartcount" hidden>0</span></button>
   </div>
 </header>
 
@@ -350,6 +402,7 @@ footer a:hover{color:var(--g3)}
         <button class="btn" type="submit">Sign me up</button>
         <p id="msg" role="status" aria-live="polite"></p>
       </form>
+      <p class="contact-line">Have any questions? Contact us at <a href="mailto:support@paleotreasures.com">support@paleotreasures.com</a></p>
     </div>
     <div class="ebay rv">
       <h3>Discover more on eBay</h3>
@@ -363,11 +416,26 @@ footer a:hover{color:var(--g3)}
 <footer>
   <div class="wrap">
     <div class="fgrid" id="fgrid">
-      <div><div class="fbrand"><img src="assets/logo.png" alt="" width="34" height="44"><div class="fname"><span class="wordmark">Paleo Treasures</span><span class="fslogan">Where Primitive Meets Prestige</span></div></div></div>
+      <div><div class="fbrand"><img src="assets/logo.png" alt="" width="34" height="44"><div class="fname"><span class="wordmark">Paleo Treasures</span><span class="fslogan">Where Primitive Meets Prestige</span></div></div><a class="fmail" href="mailto:support@paleotreasures.com">support@paleotreasures.com</a></div>
     </div>
     <div class="legal"><span>© <span id="yr"></span> Paleo Treasures</span><span><a href="/terms">Terms and Conditions</a><a href="/privacy">Privacy Policy</a></span></div>
   </div>
 </footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="carttitle" hidden>
+  <div class="cart-head"><h2 id="carttitle">Your cart</h2><button class="cart-x" id="cartclose" type="button" aria-label="Close cart">&times;</button></div>
+  <div class="cart-body" id="cartbody"></div>
+  <div class="cart-pay" id="cartpay" hidden><button class="cart-more" id="cartback" type="button">&larr; Back to cart</button><div id="checkout-form"></div><p class="cart-fine">All sales final. By paying you agree to our <a href="/terms" target="_blank" rel="noopener">Terms and Conditions</a>.</p></div>
+  <div class="cart-foot" id="cartfoot">
+    <div class="cart-sum"><span>Subtotal</span><b id="cartsub">$0</b></div>
+    <p class="cart-ship" id="cartship"></p>
+    <button class="btn cart-go" id="cartgo" type="button">Checkout</button>
+    <button class="cart-more" id="cartmore" type="button">Keep browsing</button>
+    <p class="cart-msg" id="cartmsg" role="status" aria-live="polite"></p>
+    <p class="cart-fine">Secure payment by Stripe. All sales final. US shipping only.</p>
+  </div>
+</aside>
 
 
 <script>
@@ -400,15 +468,8 @@ burger.addEventListener('click',e=>{e.stopPropagation();const o=!nav.classList.c
 nav.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.menu a,a.top')){close();nav.classList.remove('show');burger.setAttribute('aria-expanded','false')}});
 
 const TINT={'#7f8a99':'none','#b39b6a':'sepia(.55) saturate(1.25)','#2b2d2a':'brightness(.72) contrast(1.25)','#8b8e85':'grayscale(.6)','#a59a80':'sepia(.35)','#6f7466':'grayscale(1) brightness(.9)','#7c7a70':'grayscale(.8) brightness(.95)','#9a8f74':'sepia(.45) brightness(.95)','#5f6358':'grayscale(1) brightness(.75)'};
-const MEG={
- 'meg-collector':['Collector',[
-  ['Megalodon, 5.9 in','Complete, sharp serrations, blue-grey enamel','Dive #41 · Black water river','$1,450','#7f8a99'],
-  ['Megalodon, 5.4 in','Full root, gold-tan blade, natural','Dive #38 · Offshore ledge','$1,150','#b39b6a'],
-  ['Megalodon, 5.1 in','Glossy black enamel, crisp tip','Dive #36 · River bend','$980','#2b2d2a']]]
-};
-const MER={
- 'merch-apparel':[['Logo tee','OD green, heavyweight cotton','$32'],['Expedition hoodie','Black, embroidered tooth mark','$64'],['Field cap','Grey, structured, curved bill','$28']]
-};
+let PRODUCTS=[],SHIP={free_over:10000,flat_rate:0},SOLD=new Set();
+const MEG={'meg-collector':1},MER={'merch-apparel':1};
 const EV={
  'ev-upcoming':[['Mar','6–7','Show','Cypress Gardens Fossil Fest','10 a.m. to 3 p.m.<br><a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=3030+Cypress+Gardens+Road,+Moncks+Corner,+SC+29461" target="_blank" rel="noopener">3030 Cypress Gardens Road, Moncks Corner, SC 29461</a>']]
 };
@@ -435,11 +496,98 @@ function tabs(boxId,panelId,keys,labels,render){
  document.fonts&&document.fonts.ready.then(()=>place(btns.find(x=>x.getAttribute('aria-selected')==='true')));
  pick(keys[0]);keys.forEach(k=>pickers[k]=pick);
 }
-tabs('megtabs','meggrid',Object.keys(MEG),['Collector grade'],k=>{const [tier,list]=MEG[k];
- return list.map(([n,d,dive,p,c])=>`<article class="card"><div class="pic"><span class="tag">${tier}</span><img src="assets/hero-tooth.webp" alt="" width="536" height="694" loading="lazy" decoding="async" style="filter:${TINT[c]} brightness(1.15) contrast(1.05) drop-shadow(0 18px 22px rgba(0,0,0,.6))"></div>
-  <div class="body"><h3>${n}</h3><div class="d">${d}</div><div class="meta">${dive}</div><div class="row"><span class="price">${p}</span>${tier==='Everyday'?`<a class="btn ghost sm" href="${EBAY}">On eBay</a>`:'<a class="btn sm" href="#join">Reserve</a>'}</div></div></article>`).join('')});
-tabs('merchtabs','merchgrid',Object.keys(MER),['Apparel'],k=>MER[k].map(([n,d,p])=>`<article class="card"><div class="pic">${ICON[k]}</div><div class="body"><h3>${n}</h3><div class="meta">${d}</div><div class="row"><span class="price">${p}</span><a class="btn ghost sm" href="#join">Notify me</a></div></div></article>`).join(''));
+// ---- Cart: lives in this browser; prices are re-checked on the server at checkout ----
+const CART=(()=>{let items=[];
+ try{items=JSON.parse(localStorage.getItem('pt_cart')||'[]')}catch(e){items=[]}
+ if(!Array.isArray(items))items=[];
+ const save=()=>{try{localStorage.setItem('pt_cart',JSON.stringify(items))}catch(e){}};
+ const key=(id,size)=>id+'|'+(size||'');
+ return{
+  get list(){return items},
+  has:id=>items.some(i=>i.id===id),
+  add(id,size){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;const k=key(id,size),hit=items.find(i=>key(i.id,i.size)===k);
+   if(hit){if(!p.unique)hit.qty=Math.min(10,hit.qty+1)}else items.push({id,size:size||'',qty:1});save()},
+  set(idx,q){if(q<1)items.splice(idx,1);else items[idx].qty=Math.min(10,q);save()},
+  remove(idx){items.splice(idx,1);save()},
+  prune(){const before=items.length;items=items.filter(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return p&&!(p.unique&&SOLD.has(p.id))});if(items.length!==before)save();return before-items.length},
+  clear(){items=[];save()}
+ }})();
+const money=c=>'$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2});
+const esc=t=>String(t??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function buyCtl(p){
+ if(p.unique&&SOLD.has(p.id))return '<button class="btn sm sold" disabled>Sold</button>';
+ if(p.unique&&CART.has(p.id))return `<button class="btn sm incart" data-open-cart>In cart</button>`;
+ const sel=p.sizes?.length?`<label class="sr-only" for="sz-${p.id}">Size</label><select id="sz-${p.id}"><option value="">Size</option>${p.sizes.map(z=>`<option>${esc(z)}</option>`).join('')}</select>`:'';
+ return `<span class="buy">${sel}<button class="btn sm" data-add="${p.id}">Add to cart</button></span>`;
+}
+function renderMeg(){const list=PRODUCTS.filter(p=>p.section==='megalodon');
+ return list.length?list.map(p=>`<article class="card${p.unique&&SOLD.has(p.id)?' is-sold':''}"><div class="pic"><span class="tag">${esc(p.tier||'Collector')}</span><img src="${esc(p.image||'assets/hero-tooth.webp')}" alt="${esc(p.name)}" width="536" height="694" loading="lazy" decoding="async" style="filter:${TINT[p.tint]||'none'} brightness(1.15) contrast(1.05) drop-shadow(0 18px 22px rgba(0,0,0,.6))"></div>
+  <div class="body"><h3>${esc(p.name)}</h3><div class="d">${esc(p.desc)}</div><div class="meta">${esc(p.meta)}</div><div class="row"><span class="price">${money(p.price)}</span>${buyCtl(p)}</div></div></article>`).join(''):'<p class="note">New finds coming soon.</p>'}
+function renderMer(){const list=PRODUCTS.filter(p=>p.section==='apparel');
+ return list.length?list.map(p=>`<article class="card"><div class="pic">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`:ICON['merch-apparel']}</div><div class="body"><h3>${esc(p.name)}</h3><div class="meta">${esc(p.desc)}</div><div class="row"><span class="price">${money(p.price)}</span>${buyCtl(p)}</div></div></article>`).join(''):'<p class="note">New apparel coming soon.</p>'}
+const repaint=()=>{document.getElementById('meggrid').innerHTML=renderMeg();document.getElementById('merchgrid').innerHTML=renderMer()};
+tabs('megtabs','meggrid',Object.keys(MEG),['Collector grade'],renderMeg);
+tabs('merchtabs','merchgrid',Object.keys(MER),['Apparel'],renderMer);
 tabs('evtabs','evlist',Object.keys(EV),['Upcoming events'],k=>EV[k].map(([m,d,kind,t,s,b])=>`<article class="ev"><div class="date"><b>${d}</b><span>${m}</span></div><div><span class="kind">${kind}</span><h3>${t}</h3>${s?`<p>${s}</p>`:''}</div>${b?`<a class="btn ghost sm" href="#join">${b}</a>`:''}</article>`).join(''));
+// ---- Cart drawer ----
+{const $=id=>document.getElementById(id);
+ const cart=$('cart'),scrim=$('scrim'),btn=$('cartbtn'),body=$('cartbody'),go=$('cartgo'),msg=$('cartmsg');
+ let lastFocus=null;
+ const toast=t=>{let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}
+  el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)};
+ const draw=()=>{const L=CART.list;let sub=0,n=0;
+  body.innerHTML=L.length?L.map((i,idx)=>{const p=PRODUCTS.find(x=>x.id===i.id);if(!p)return '';sub+=p.price*i.qty;n+=i.qty;
+   return `<div class="ci"><div><h3>${esc(p.name)}</h3><div class="sub">${i.size?'Size '+esc(i.size)+' · ':''}${p.unique?'One of a kind':money(p.price)+' each'}</div></div><div class="amt">${money(p.price*i.qty)}</div>
+   <div class="ctl">${p.unique?'':`<span class="qty"><button type="button" data-q="${idx}" data-d="-1" aria-label="Decrease quantity">&minus;</button><span>${i.qty}</span><button type="button" data-q="${idx}" data-d="1" aria-label="Increase quantity">+</button></span>`}<button class="rm" type="button" data-rm="${idx}">Remove</button></div></div>`}).join(''):'<p class="cart-empty">Your cart is empty.</p>';
+  $('cartsub').textContent=money(sub);
+  const fo=SHIP.free_over??10000;
+  $('cartship').textContent=!L.length?'':sub>fo?'Free shipping on this order.':`Add ${money(fo-sub+1)} more for free shipping. Shipping is calculated at checkout.`;
+  go.disabled=!L.length;
+  const c=$('cartcount');c.hidden=!n;c.textContent=n;btn.setAttribute('aria-label',`Cart, ${n} item${n===1?'':'s'}`)};
+ const open=()=>{lastFocus=document.activeElement;draw();msg.textContent='';scrim.hidden=false;cart.hidden=false;cart.classList.remove('closing');btn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';$('cartclose').focus()};
+ const close=()=>{if(cart.hidden)return;btn.setAttribute('aria-expanded','false');document.body.style.overflow='';scrim.hidden=true;
+  if(calm){cart.hidden=true}else{cart.classList.add('closing');setTimeout(()=>{cart.hidden=true;cart.classList.remove('closing')},300)}
+  lastFocus&&lastFocus.focus&&lastFocus.focus()};
+ window.PT_CART={draw,open,close,toast};
+ btn.addEventListener('click',open);$('cartclose').addEventListener('click',close);$('cartmore').addEventListener('click',close);scrim.addEventListener('click',close);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!cart.hidden)close();
+  if(e.key==='Tab'&&!cart.hidden){const f=[...cart.querySelectorAll('button:not([disabled]),[href],select')];if(!f.length)return;const a=f[0],z=f[f.length-1];
+   if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+ body.addEventListener('click',e=>{const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
+  if(q){const i=+q.dataset.q;CART.set(i,CART.list[i].qty+ +q.dataset.d)}else if(r){CART.remove(+r.dataset.rm)}else return;draw();repaint()});
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),o=e.target.closest('[data-open-cart]');
+  if(o){e.preventDefault();open();return}
+  if(!a)return;const p=PRODUCTS.find(x=>x.id===a.dataset.add);if(!p)return;
+  let size='';if(p.sizes?.length){const sel=document.getElementById('sz-'+p.id);size=sel?.value||'';if(!size){sel?.focus();toast('Please choose a size first.');return}}
+  CART.add(p.id,size);draw();repaint();btn.classList.remove('bump');void btn.offsetWidth;btn.classList.add('bump');toast(`${p.name}${size?' ('+size+')':''} added to cart`)});
+ // ---- Stripe embedded payment form (Checkout Session, ui_mode "form") ----
+ const appearance={theme:'stripe',labels:'auto',inputs:'spaced',variables:{borderRadius:'4px',colorBackground:'#ffffff',colorDanger:'#df1b41',colorPrimary:'#0570de',colorSuccess:'#00c853',colorText:'#30313d',fontFamily:'default',fontSizeBase:'16px',spacingUnit:'4px'}};
+ let payForm=null;
+ const unpay=()=>{try{payForm&&payForm.unmount&&payForm.unmount()}catch(e){}payForm=null;$('checkout-form').innerHTML='';$('cartpay').hidden=true;body.hidden=false;$('cartfoot').hidden=false;go.disabled=!CART.list.length;go.textContent='Checkout'};
+ const pay=async d=>{if(!window.Stripe||!d.publishable_key)return false;
+  try{const stripe=Stripe(d.publishable_key);
+   const checkout=stripe.initCheckoutFormSdk({clientSecret:Promise.resolve(d.client_secret),appearance});
+   body.hidden=true;$('cartfoot').hidden=true;$('cartpay').hidden=false;
+   payForm=checkout.createForm({layout:'expanded'});payForm.mount('#checkout-form');$('cartback').focus();
+   const res=await checkout.loadActions();
+   if(res.type==='success'){payForm.on('confirm',async event=>{try{await res.actions.confirm({formConfirmEvent:event})}catch(error){console.error('Payment confirmation error:',error)}})}
+   return true}
+  catch(e){console.error(e);unpay();return false}};
+ $('cartback').addEventListener('click',()=>{unpay();go.focus()});
+ go.addEventListener('click',async()=>{msg.textContent='';go.disabled=true;go.textContent='Opening secure checkout…';
+  try{const r=await fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:CART.list})});
+   let d={};try{d=await r.json()}catch(e){}
+   if(r.ok&&d.client_secret){if(await pay(d))return;msg.textContent='Checkout could not load. Please try again or email support@paleotreasures.com.'}else{
+   if(d.sold){d.sold.forEach(id=>SOLD.add(id));CART.prune();repaint();draw()}
+   msg.textContent=d.error||'Checkout is not available right now. Please email support@paleotreasures.com.'}}
+  catch(e){msg.textContent='Could not reach checkout. Check your connection and try again.'}
+  go.disabled=!CART.list.length;go.textContent='Checkout'});
+ draw();
+ (async()=>{try{const r=await fetch('/products.json',{cache:'no-cache'});const c=await r.json();PRODUCTS=(c.products||[]).filter(p=>!p.hidden);SHIP=c.shipping||SHIP}catch(e){}
+  try{const r=await fetch('/api/sold');if(r.ok&&(r.headers.get('content-type')||'').includes('json')){const d=await r.json();(d.sold||[]).forEach(id=>SOLD.add(id))}}catch(e){}
+  const gone=CART.prune();repaint();draw();if(gone)toast('A piece in your cart has sold and was removed.');
+  if(new URLSearchParams(location.search).get('cart')==='open'){history.replaceState(null,'',location.pathname+location.hash);open()}})();
+}
 if(Object.keys(EV).length<2){document.getElementById('evtabs').hidden=true;const l=document.getElementById('evlist');l.removeAttribute('role');l.removeAttribute('aria-labelledby');l.removeAttribute('tabindex')}
 
 document.getElementById('fgrid').insertAdjacentHTML('beforeend',NAV.map(g=>`<div><h4>${g.items.length?g.label:`<a href="#${g.id}">${g.label}</a>`}</h4><ul>${g.items.map(([h,t])=>`<li><a href="#${h}">${t}</a></li>`).join('')}</ul></div>`).join(''));

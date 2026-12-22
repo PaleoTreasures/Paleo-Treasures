@@ -64,7 +64,6 @@ export async function onRequestPost({ request, env }) {
         },
       },
     },
-    custom_text: { submit: { message: 'All sales final. By paying you agree to our Terms at paleotreasures.com/terms.' } },
     metadata: { pt_unique: uniques.size ? '1' : '0', pt_items: ids },
     payment_intent_data: { metadata: { pt_unique: uniques.size ? '1' : '0', pt_items: ids } },
     line_items: Object.fromEntries(lines.map((l, i) => [i, {
